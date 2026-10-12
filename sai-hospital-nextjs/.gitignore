@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Vercel local project data
+.vercel/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs and test output
+*.log
+coverage/
+.playwright-mcp/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Operating system and editor files
+.DS_Store
+.idea/
+.vscode/

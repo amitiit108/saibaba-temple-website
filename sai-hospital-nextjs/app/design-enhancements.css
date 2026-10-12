@@ -1,0 +1,140 @@
+/* Next.js integration: supplied design tokens and layout live in globals.css. */
+@font-face { font-family: Inter; src: url('/fonts/inter-regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url('/fonts/inter-medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Inter; src: url('/fonts/inter-semibold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('/fonts/space-grotesk-bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Tiro Devanagari Hindi'; src: url('/fonts/tiro-hindi.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Tiro Devanagari Marathi'; src: url('/fonts/tiro-marathi.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('/fonts/noto-devanagari.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('/fonts/noto-devanagari-medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('/fonts/noto-devanagari-semibold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+:focus-visible { outline: 3px solid var(--amber-600); outline-offset: 4px; }
+.skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 12px 20px; background: var(--orange-900); color: white; border-radius: 12px; }
+.skip-link:focus { top: 12px; }
+.brand { min-height: 44px; }
+.brand img { object-fit: contain; flex-shrink: 0; }
+.nav-link[aria-current='page']::after { width: 100%; }
+.nav-menu { position: relative; }
+.nav-menu-panel { position: absolute; top: calc(100% + 14px); right: 0; width: 264px; margin: 0; padding: 8px; list-style: none; background: var(--white); border: 1px solid var(--orange-300); border-radius: 12px; box-shadow: var(--shadow-card); }
+.nav-menu-panel a { display: block; padding: 12px; font-size: 14px; line-height: 22px; border-radius: 8px; }
+.nav-menu-panel a:hover, .nav-menu-panel a:focus-visible { background: var(--orange-50); color: var(--orange-800); }
+.nav-dropdown .caret { transition: transform .2s; }
+.nav-dropdown[aria-expanded='true'] .caret { transform: rotate(180deg); }
+.menu-toggle { display: none; border: 1px solid var(--orange-300); background: transparent; color: var(--orange-900); border-radius: 12px; width: 44px; height: 44px; align-items: center; justify-content: center; flex-shrink: 0; }
+.menu-toggle svg { width: 24px; height: 24px; }
+.mobile-actions { display: none; }
+.btn-icon { width: 24px; }
+.hero-copy, .dept-hero-copy, .dept-text, .camp-body, .impact-body { min-width: 0; }
+.hero-actions .btn { max-width: 100%; white-space: normal; text-align: center; }
+h1, h2, h3 { overflow-wrap: break-word; }
+/* The supplied HTML hero is full-bleed, not a centered 1512px container. */
+.hero { width: 100%; }
+.hero-actions .btn-icon { width: 13px; }
+.lowercase { text-transform: none; }
+.dept-title h3 { white-space: normal; }
+.dept-arrow { flex-shrink: 0; }
+/* Keep row edges aligned when descriptions wrap differently. */
+.dept-grid, .card-grid { align-items: stretch; }
+.dept-card, .camp-card, .impact-card { height: 100%; }
+.dept-media, .camp-media, .impact-media { flex-shrink: 0; }
+.camp-body { flex: 1; }
+.camp-link { margin-top: auto; }
+main section[id] { scroll-margin-top: 96px; }
+/* The source's placeholder grey is too pale for readable body copy. */
+.dept-text p, .gallery-placeholder, .about-facts dd { color: var(--text-subtext-darker); }
+.camp-location, .impact-body > p, .impact-stat span, .impact-place { color: var(--text-subtext-darker); }
+.footer-label { color: rgba(255, 247, 237, .56); }
+.eyebrow-text { color: var(--orange-800); }
+.arch { opacity: 1; }
+.impact-media { display: flex; align-items: center; justify-content: center; color: var(--text-subtext-darker); font-size: 14px; }
+.departments .section-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 36px; line-height: 44px; letter-spacing: -.72px; color: var(--orange-900); }
+.dept-media img { position: static; width: 100% !important; height: 100% !important; object-fit: cover; transform: none !important; }
+.camp-media img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform: none; }
+.contact-section { max-width: 1512px; margin: auto; padding: 96px 120px; display: grid; gap: 48px; }
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.contact-card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; border-radius: 12px; box-shadow: var(--shadow-card); transition: transform .2s; min-width: 0; }
+.contact-card:hover { transform: translateY(-4px); }
+.contact-card h2, .contact-information h2 { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 34px; color: var(--orange-900); }
+.contact-card h2 { font-size: 20px; line-height: 30px; }
+.contact-card p, .contact-information p { font-size: 16px; line-height: 26px; color: var(--text-subtext-darker); overflow-wrap: anywhere; }
+.contact-card .contact-phone { font-family: var(--font-number); font-size: 24px; color: var(--orange-900); }
+.contact-link { margin-top: auto; color: var(--orange-800); font-weight: 600; font-size: 14px; }
+.contact-information { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 32px; background: var(--orange-50); border-radius: 15px; scroll-margin-top: 96px; }
+.contact-information p { max-width: 804px; }
+.facility-icon { flex-shrink: 0; color: var(--amber-600); }
+.facility-icon svg { width: 28px; height: 28px; stroke-width: 2; }
+.footer-logo img { object-fit: contain; }
+.menu-open .fab { display: none; }
+.language-switch { display: flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--orange-300); border-radius: 12px; flex-shrink: 0; color: var(--orange-800); }
+.language-switch button { border: 0; border-radius: 8px; padding: 6px; min-height: 32px; background: none; color: inherit; cursor: pointer; font-family: inherit; font-size: 12px; }
+.language-switch button[aria-pressed='true'] { background: var(--orange-900); color: white; }
+html[lang='mr'] { --font-display: 'Tiro Devanagari Marathi', serif; --font-body: 'Noto Sans Devanagari', sans-serif; }
+html[lang='mr'] h1, html[lang='mr'] h2, html[lang='mr'] h3 { line-height: 1.35; letter-spacing: normal; }
+html[lang='mr'] p, html[lang='mr'] a, html[lang='mr'] button { letter-spacing: normal; }
+html[lang='mr'] .hero-copy h1 { font-size: 42px; }
+@media (max-width: 1280px) {
+  .site-header { padding-inline: 24px; }
+  .main-nav { gap: 16px; }
+  .contact-section { padding-inline: 48px; }
+  .dept-hero-inner, .about-history, .about-facilities, .about-management, .about-gallery, .dept-about, .dept-doctors, .dept-others, .emergency, .footer-inner { padding-left: 48px; padding-right: 48px; }
+}
+/* Switch to the compact header before the brand/navigation can collide. */
+@media (max-width: 1200px) {
+  .main-nav { display: none; }
+  .language-switch button { min-width: 44px; min-height: 44px; }
+  .menu-toggle { display: inline-flex; }
+  .main-nav.mobile-open { display: flex; position: absolute; top: 72px; left: 0; right: 0; padding: 20px 24px; max-height: calc(100dvh - 72px); overflow: auto; flex-direction: column; align-items: stretch; gap: 6px; background: var(--orange-50); box-shadow: var(--shadow-card); }
+  .main-nav.mobile-open .nav-link { min-height: 44px; justify-content: space-between; padding: 8px 12px; white-space: normal; }
+  .main-nav.mobile-open .nav-link::after { display: none; }
+  .main-nav.mobile-open .nav-menu-panel { position: static; width: 100%; margin-block: 4px; box-shadow: none; }
+  .mobile-actions { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 16px; }
+}
+@media (max-width: 1100px) {
+  .hero { height: auto; display: flex; flex-direction: column; }
+  .hero-photo { position: relative; order: 2; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-panel { width: 100%; height: auto; min-height: 560px; padding: 48px 40px; background: rgb(var(--hero-cream)); border-radius: 0; }
+  .hero-copy { width: 804px; }
+  .hero .arch { display: none; }
+  .hero-actions .btn-lg { font-size: 18px; white-space: normal; text-align: center; }
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .dept-hero-inner, .about-history, .about-facilities, .about-management, .about-gallery, .dept-about, .dept-doctors, .dept-others, .emergency, .footer-inner { padding-left: 16px; padding-right: 16px; }
+  .site-header { padding-inline: 16px; gap: 8px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .brand img { width: 36px; height: 36px; }
+  .header-actions { display: none; }
+  .brand { font-size: 15px; white-space: normal; line-height: 20px; }
+  .brand span { overflow: visible; text-overflow: clip; }
+  .language-switch button { min-height: 44px; }
+  .hero-panel { width: 100%; padding-inline: 16px; }
+  .hero-photo { display: block; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { min-height: 48px; white-space: normal; }
+  .contact-section { padding: 64px 16px; gap: 28px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .contact-information { padding: 24px; }
+  .person-grid { grid-template-columns: minmax(0, 1fr); }
+  .departments .section-head h1 { font-size: 30px; line-height: 36px; }
+  .dept-media img { left: auto !important; }
+  .emergency-number { padding-left: 0; gap: 8px; }
+  .btn-sm { min-height: 44px; }
+  .contact-link, .doctor-book { display: inline-flex; align-items: center; min-height: 44px; }
+  .breadcrumb a, .pmjay-copy a { display: inline-flex; align-items: center; min-height: 44px; }
+  .dept-chip { min-height: 44px; }
+  .contact-information .btn { white-space: normal; text-align: center; max-width: 100%; }
+  .footer-list a { min-height: 44px; align-items: center; }
+  .fab-whatsapp { bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+  .fab-maps { bottom: calc(103px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 360px) {
+  .site-header { padding-inline: 12px; gap: 6px; }
+  .brand { gap: 6px; font-size: 14px; }
+  .brand img { width: 32px; height: 32px; }
+  .hero-copy h1, html[lang='mr'] .hero-copy h1 { font-size: 34px; }
+  .hero-actions .btn { width: 100%; }
+  .motto-art { max-width: 100%; }
+  .pill { font-size: 12px; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
