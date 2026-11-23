@@ -5,7 +5,7 @@ export default function Emergency() { return (<section className="emergency" id=
             <span className="emergency-icon"><img src="/assets/phone-call.svg" alt="" width="24" height="24" /></span>
             <div>
               <h2 id="emergency-title">Emergency Contact Numbers</h2>
-              <p>24×7 direct hospital reception lines for immediate care</p>
+              <p>Hospital reception and emergency assistance</p>
             </div>
           </div>
 
@@ -32,10 +32,10 @@ export default function Emergency() { return (<section className="emergency" id=
                 <span className="emergency-row-icon"><img src="/assets/icon-hospital.svg" alt="" width="28" height="28" /></span>
                 <span className="emergency-info">
                   <span className="emergency-name">
-                    Sainath Baba Hospital
+                    Shree Sainath Hospital
                     <span className="emergency-tag">General &amp; Charitable</span>
                   </span>
-                  <span className="emergency-desk">Reception Desk</span>
+                  <span className="emergency-desk">Emergency &amp; ambulance: 02423-258555</span>
                 </span>
                 <span className="emergency-number">
                   <img src="/assets/phone-call.svg" alt="" width="24" height="24" />

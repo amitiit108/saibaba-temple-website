@@ -12,7 +12,7 @@ export const departments = {
   'general-medicine': {
     name: 'General Medicine',
     icon: '/assets/dept-icon-stethoscope.svg',
-    image: '/assets/dept-general-medicine.webp',
+    image: '/images/hospitals/dept-general-medicine.webp',
     tagline: 'Diagnosis and treatment of everyday and long-term illnesses for adults of every age.',
     about: [
       'The General Medicine department is the first point of care for most patients. Our physicians diagnose and manage a wide range of acute and chronic conditions, and coordinate with specialists when further care is needed.',
@@ -31,7 +31,7 @@ export const departments = {
   orthopaedics: {
     name: 'Orthopaedics',
     icon: '/assets/dept-icon-bone.svg',
-    image: '/assets/dept-orthopaedics.webp',
+    image: '/images/hospitals/dept-orthopaedics.webp',
     tagline: 'Care for bones, joints, muscles and injuries — from fractures to long-term joint pain.',
     about: [
       'The Orthopaedics department treats conditions of the bones, joints, ligaments and spine. We care for patients after accidents and falls, as well as those living with long-term joint and back pain.',
@@ -50,7 +50,7 @@ export const departments = {
   gynaecology: {
     name: 'Gynaecology',
     icon: '/assets/dept-icon-baby.svg',
-    image: '/assets/dept-gynaecology.webp',
+    image: '/images/hospitals/dept-gynaecology.webp',
     tagline: "Women's health and maternity care through every stage of life.",
     about: [
       "The Gynaecology department provides care for women's health, pregnancy and childbirth. Our team supports mothers from the first antenatal visit through delivery and post-natal recovery.",
@@ -69,7 +69,7 @@ export const departments = {
   'general-surgery': {
     name: 'General Surgery',
     icon: '/assets/dept-icon-syringe.svg',
-    image: '/assets/dept-general-surgery.webp',
+    image: '/images/hospitals/dept-general-surgery.webp',
     tagline: 'Planned and emergency surgical care with attentive pre- and post-operative support.',
     about: [
       'The General Surgery department performs planned and emergency procedures for conditions of the abdomen, skin and soft tissues. Each patient is assessed carefully before surgery, and the options are explained clearly.',
@@ -88,7 +88,7 @@ export const departments = {
   ent: {
     name: 'ENT',
     icon: '/assets/ear.svg',
-    image: '/assets/dept-ent.webp',
+    image: '/images/hospitals/dept-ent.webp',
     tagline: 'Expert care for ear, nose and throat conditions using advanced diagnostic tools.',
     about: [
       'The ENT department diagnoses and treats conditions of the ear, nose, throat, head and neck in children and adults.',
@@ -107,7 +107,7 @@ export const departments = {
   dental: {
     name: 'Dental',
     icon: '/assets/dept-icon-tooth.svg',
-    image: '/assets/dept-dental.webp',
+    image: '/images/hospitals/dept-dental.webp',
     tagline: 'Complete dental care for healthy teeth and gums, for the whole family.',
     about: [
       'The Dental department provides preventive, restorative and surgical dental care for children and adults.',
@@ -126,7 +126,7 @@ export const departments = {
   ophthalmology: {
     name: 'Ophthalmology',
     icon: '/assets/dept-icon-eye.svg',
-    image: '/assets/dept-ophthalmology.webp',
+    image: '/images/hospitals/dept-ophthalmology.webp',
     tagline: 'Eye examinations, vision care and cataract surgery to protect your sight.',
     about: [
       'The Ophthalmology department cares for eye health and vision, from routine eye tests to cataract surgery.',
@@ -145,7 +145,7 @@ export const departments = {
   ayurvedic: {
     name: 'Ayurvedic',
     icon: '/assets/dept-icon-leaf.svg',
-    image: '/assets/dept-ayurvedic.webp',
+    image: '/images/hospitals/dept-ayurvedic.webp',
     tagline: 'Traditional Ayurvedic care that supports overall health and long-term wellbeing.',
     about: [
       'The Ayurvedic department offers traditional Ayurvedic consultation and treatment alongside the hospital’s modern medical services.',
@@ -164,7 +164,7 @@ export const departments = {
   laboratory: {
     name: 'Laboratory',
     icon: '/assets/dept-icon-flask.svg',
-    image: '/assets/dept-laboratory.webp',
+    image: '/images/hospitals/dept-laboratory.webp',
     tagline: 'Accurate, timely diagnostic tests that support every department of the hospital.',
     about: [
       'The Laboratory provides the diagnostic tests that doctors rely on to understand a patient’s condition and plan treatment.',
@@ -183,7 +183,7 @@ export const departments = {
   radiology: {
     name: 'Radiology',
     icon: '/assets/dept-icon-scan.svg',
-    image: '/assets/dept-radiology.webp',
+    image: '/images/hospitals/dept-radiology.webp',
     tagline: 'Imaging and scans that help doctors see clearly and diagnose with confidence.',
     about: [
       'The Radiology department provides imaging services that help doctors diagnose injuries and illnesses quickly and accurately.',

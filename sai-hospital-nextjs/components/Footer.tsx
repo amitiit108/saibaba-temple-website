@@ -42,7 +42,7 @@ export default function Footer() { return (<footer className="site-footer" id="c
             <ul className="footer-list">
               <li><a href="/departments">Departments &amp; Services</a></li>
               <li><a href="/patient-information">Patient Information</a></li>
-              <li><a href="/#pmjay">Government Schemes</a></li>
+              <li><a href="/hospital#pmjay">Government Schemes</a></li>
               <li><a href="/blood-centre">Blood Centre</a></li>
             </ul>
           </nav>
@@ -58,6 +58,11 @@ export default function Footer() { return (<footer className="site-footer" id="c
           </nav>
         </div>
 
+        <section className="footer-emergency" aria-labelledby="footer-emergency-title">
+          <h2 id="footer-emergency-title" className="footer-heading">Emergency Contacts</h2>
+          <a href="tel:+912423258666">Shri Saibaba Super Speciality Hospital: 02423 258666</a>
+          <a href="tel:+912423258555">Shri Sainath Hospital — emergency &amp; ambulance: 02423 258555</a>
+        </section>
         <div className="footer-divider" aria-hidden="true">
           <span className="footer-rule"></span>
           <span className="sprite sprite-diamond"></span>

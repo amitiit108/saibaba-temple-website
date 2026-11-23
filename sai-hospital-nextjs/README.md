@@ -54,6 +54,12 @@ npm run build
 
 ## Before public launch
 
+### Donation-in-kind email setup
+
+`/donation` offers an in-kind enquiry form and a link to the official SSST donation page. The server endpoint uses Resend without storing enquiries locally or logging personal details. Configure `RESEND_API_KEY`, `DONATIONS_FROM_EMAIL` (a verified sender) and `DONATIONS_TO_EMAIL` (the SSST-approved recipient) as server-only deployment environment variables, then rebuild/redeploy. Never commit these values. Missing configuration disables submission and the endpoint returns 503; it does not pretend an email was sent. Provider acceptance is not a guarantee of inbox delivery.
+
+Before enabling public submissions, confirm the recipient and privacy wording with SSST, configure deployment-level rate limiting/bot protection for `/api/donations`, and perform an authorised email delivery test. No live email test has been performed. Addresses published for bank-transfer notifications have not been assumed to be the correct in-kind enquiry recipient.
+
 - Replace the supplied placeholder doctor names, qualifications, OPD timings and management profiles.
 - Replace repeated sample camp/impact entries with approved, current hospital information.
 - Supply a verified hospital WhatsApp number. The real WhatsApp icon currently links to an explanatory contact section, not an invented chat number.

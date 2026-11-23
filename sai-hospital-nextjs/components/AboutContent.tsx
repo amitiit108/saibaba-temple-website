@@ -23,7 +23,7 @@ export default function AboutContent() { return (<main id="main-content">
             </p>
           </div>
           <figure className="about-banner">
-            <img src="/assets/about-campus.webp" alt="The Shree Sainath Hospital campus in Shirdi, with patients and visitors along the main walkway" />
+            <img src="/images/hospitals/about-campus.webp" alt="Shri Sainath Hospital building in Shirdi" />
           </figure>
           <dl className="about-facts">
             <div><dt>1964</dt><dd>Year established</dd></div>
@@ -56,7 +56,7 @@ export default function AboutContent() { return (<main id="main-content">
           </p>
         </div>
         <figure className="about-history-photo">
-          <img loading="lazy" decoding="async" src="/assets/about-entrance.webp" alt="Patients queueing at the entrance of Shree Sainath Hospital (Charitable), Shirdi" />
+          <img loading="lazy" decoding="async" src="/images/hospitals/about-entrance.webp" alt="Patients queueing at the entrance of Shree Sainath Hospital (Charitable), Shirdi" />
           <figcaption>The main entrance of Shree Sainath Hospital (Charitable), Shirdi</figcaption>
         </figure>
       </section>
@@ -132,36 +132,12 @@ export default function AboutContent() { return (<main id="main-content">
           <h2>Management (Shree Saibaba Sansthan Trust)</h2>
           <p>Shree Sainath Hospital is managed by the Shree Saibaba Sansthan Trust, Shirdi.</p>
         </div>
-        <div className="person-grid">
-          <article className="person-card">
-            <span className="person-avatar" aria-hidden="true">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
-            </span>
-            <h3>Name</h3>
-            <p>Designation</p>
-          </article>
-          <article className="person-card">
-            <span className="person-avatar" aria-hidden="true">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
-            </span>
-            <h3>Name</h3>
-            <p>Designation</p>
-          </article>
-          <article className="person-card">
-            <span className="person-avatar" aria-hidden="true">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
-            </span>
-            <h3>Name</h3>
-            <p>Designation</p>
-          </article>
-          <article className="person-card">
-            <span className="person-avatar" aria-hidden="true">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
-            </span>
-            <h3>Name</h3>
-            <p>Designation</p>
-          </article>
+        <div className="hospital-choice-grid">
+          <article className="contact-card"><h3>Shri Goraksh Gadilkar (I.A.S.)</h3><p>Chief Executive Officer</p></article>
+          <article className="contact-card"><h3>Dr. Pritam Wadgave</h3><p>Medical Director</p></article>
+          <article className="contact-card"><h3>Dr. Maithilee Y. Pitambare</h3><p>Medical Superintendent, Shree Sainath Hospital</p></article>
         </div>
+        <p>Leadership details supplied by the hospital.</p>
       </section>
 
       
@@ -177,70 +153,14 @@ export default function AboutContent() { return (<main id="main-content">
           <h2>Life at the hospital</h2>
         </div>
         <div className="gallery-grid">
-          <figure className="gallery-item gallery-wide"><img src="/assets/about-campus.webp" alt="Hospital campus walkway" /></figure>
-          <figure className="gallery-item"><img loading="lazy" decoding="async" src="/assets/about-entrance.webp" alt="Hospital entrance" /></figure>
-          <div className="gallery-item gallery-placeholder">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
-            <span>Photo coming soon</span>
-          </div>
-          <div className="gallery-item gallery-placeholder">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
-            <span>Photo coming soon</span>
-          </div>
-          <div className="gallery-item gallery-placeholder">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
-            <span>Photo coming soon</span>
-          </div>
+          <figure className="gallery-item gallery-wide"><img src="/images/hospitals/about-campus.webp" alt="Hospital campus walkway" /></figure>
+          <figure className="gallery-item"><img loading="lazy" decoding="async" src="/images/hospitals/about-entrance.webp" alt="Hospital entrance" /></figure>
+          <figure className="gallery-item"><img loading="lazy" src="/images/hospitals/sainath-icu.webp" alt="Intensive care facilities at Shri Sainath Hospital" /></figure>
+          <figure className="gallery-item"><img loading="lazy" src="/images/hospitals/sainath-pharmacy.webp" alt="Pharmacy at Shri Sainath Hospital" /></figure>
+          <figure className="gallery-item"><img loading="lazy" src="/images/hospitals/dept-ophthalmology.webp" alt="Eye examination equipment at Shri Sainath Hospital" /></figure>
         </div>
       </section>
 
       
-      <section className="emergency" id="emergency" aria-labelledby="emergency-title">
-        <div className="emergency-card">
-          <div className="emergency-head">
-            <span className="emergency-icon"><img src="/assets/phone-call.svg" alt="" width="24" height="24" /></span>
-            <div>
-              <h2 id="emergency-title">Emergency Contact Numbers</h2>
-              <p>24×7 direct hospital reception lines for immediate care</p>
-            </div>
-          </div>
 
-          <ul className="emergency-list">
-            <li>
-              <a className="emergency-row" href="tel:+912423258666">
-                <span className="emergency-row-icon"><img src="/assets/icon-hospital.svg" alt="" width="28" height="28" /></span>
-                <span className="emergency-info">
-                  <span className="emergency-name">
-                    Sai Baba Hospital
-                    <span className="emergency-tag">Super Speciality</span>
-                  </span>
-                  <span className="emergency-desk">Reception Desk</span>
-                </span>
-                <span className="emergency-number">
-                  <img src="/assets/phone-call.svg" alt="" width="24" height="24" />
-                  02423 258666
-                  <img className="emergency-arrow" src="/assets/arrow-right.svg" alt="" width="28" height="28" />
-                </span>
-              </a>
-            </li>
-            <li>
-              <a className="emergency-row" href="tel:+912423258555">
-                <span className="emergency-row-icon"><img src="/assets/icon-hospital.svg" alt="" width="28" height="28" /></span>
-                <span className="emergency-info">
-                  <span className="emergency-name">
-                    Sainath Baba Hospital
-                    <span className="emergency-tag">General &amp; Charitable</span>
-                  </span>
-                  <span className="emergency-desk">Reception Desk</span>
-                </span>
-                <span className="emergency-number">
-                  <img src="/assets/phone-call.svg" alt="" width="24" height="24" />
-                  02423 258555
-                  <img className="emergency-arrow" src="/assets/arrow-right.svg" alt="" width="28" height="28" />
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
     </main>); }

@@ -2,7 +2,8 @@
 import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { marathi } from "@/lib/i18n-mr";
-type Locale = "en" | "mr";
+import { hindi } from "@/lib/i18n-hi";
+type Locale = "en" | "mr" | "hi";
 const LanguageContext = createContext({ locale: "en" as Locale, change: (_locale: Locale) => {}, t: (text: string) => text });
 export function useLanguage() { return useContext(LanguageContext); }
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -12,9 +13,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const query = new URLSearchParams(location.search).get("lang");
     let stored = "en";
     try { stored = localStorage.getItem("hospital-language") ?? "en"; } catch {}
-    const selected = query === "mr" || query === "en" ? query : stored === "mr" ? "mr" : "en";
+    const selected = query === "mr" || query === "en" || query === "hi" ? query : stored === "mr" || stored === "hi" ? stored : "en";
     setLocale(selected);
-    if (query === "en" || query === "mr") {
+    if (query === "en" || query === "mr" || query === "hi") {
       try { localStorage.setItem("hospital-language", selected); } catch {}
     }
   }, [pathname]);
@@ -26,8 +27,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     history.replaceState(history.state, "", url);
   }
   const t = (text: string) => {
-    if (locale !== "mr") return text;
-    const translated = marathi[text.replace(/\s+/g, " ").trim()];
+    if (locale === "en") return text;
+    const translated = (locale === "hi" ? hindi : marathi)[text.replace(/\s+/g, " ").trim()];
     if (!translated) return text;
     return (text.match(/^\s*/)?.[0] ?? "") + translated + (text.match(/\s*$/)?.[0] ?? "");
   };
@@ -35,7 +36,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 }
 export function LanguageSwitch() {
   const { locale, change, t } = useLanguage();
-  return <div className="language-switch" aria-label={t("Choose language")}><button lang="en" aria-pressed={locale === "en"} onClick={() => change("en")}>EN</button><span aria-hidden="true">|</span><button lang="mr" aria-pressed={locale === "mr"} onClick={() => change("mr")}>मराठी</button></div>;
+  return <div className="language-switch" aria-label={t("Choose language")}><button lang="en" aria-pressed={locale === "en"} onClick={() => change("en")}>EN</button><button lang="hi" aria-pressed={locale === "hi"} onClick={() => change("hi")}>हिंदी</button><button lang="mr" aria-pressed={locale === "mr"} onClick={() => change("mr")}>मराठी</button></div>;
 }
 export function LocalizedContent({ children }: { children: ReactNode }) {
   const { t } = useLanguage();

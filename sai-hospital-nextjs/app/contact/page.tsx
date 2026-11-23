@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LuMapPin, LuMail, LuPhone, LuHeartHandshake, LuClipboardList } from "react-icons/lu";
-import Emergency from "@/components/Emergency";
 import { LocalizedContent } from "@/components/Language";
 export const metadata: Metadata = { title: "Contact & Appointments", description: "Contact Shree Sainath Hospital in Shirdi for appointments, patient information and emergency assistance." };
 export default function ContactPage() {
@@ -16,6 +15,6 @@ export default function ContactPage() {
       <section className="contact-information" id="donation"><span className="facility-icon"><LuHeartHandshake aria-hidden="true" /></span><h2>Support compassionate care</h2><p>For donations, contact the hospital for the official Shree Saibaba Sansthan Trust donation process. No payment is collected on this website.</p><a className="btn btn-outline btn-lg" href="mailto:sainath.hospital@sai.org.in?subject=Donation%20enquiry">Enquire about donations</a></section>
       <section className="contact-information" id="whatsapp"><span className="facility-icon"><img src="/assets/whatsapp.webp" alt="" width="28" height="28" /></span><h2>WhatsApp enquiries</h2><p>A verified hospital WhatsApp number has not yet been supplied. Please call reception or email the hospital for assistance.</p><a className="btn btn-outline btn-lg" href="tel:+912423258555">Call reception instead</a></section>
     </section>
-    <Emergency />
+    
   </main></LocalizedContent>;
 }

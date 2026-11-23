@@ -1,9 +1,10 @@
+import HospitalNews from "@/components/HospitalNews";
 // Markup imported from the supplied design package.
 export default function HomeContent() { return (<main id="main-content">
       
       <section className="hero" id="home">
         <div className="hero-photo" aria-hidden="true">
-          <img src="/assets/hero-bg.webp" alt="" />
+          <img src="/images/hospitals/hero-bg.webp" alt="" />
         </div>
 
         <div className="hero-panel">
@@ -30,6 +31,8 @@ export default function HomeContent() { return (<main id="main-content">
           </div>
         </div>
       </section>
+
+
 
       
       <section className="pmjay" id="pmjay">
@@ -108,7 +111,7 @@ export default function HomeContent() { return (<main id="main-content">
         <div className="dept-grid">
           <a className="dept-card" href="/departments/general-medicine">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-general-medicine.webp" alt="" style={{"left":"-12px","top":"-100px","width":"420px","height":"280px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-general-medicine.webp" alt="" style={{"left":"-12px","top":"-100px","width":"420px","height":"280px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-stethoscope.svg" alt="" width="28" height="28" /></span>
@@ -124,7 +127,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/orthopaedics">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-orthopaedics.webp" alt="" style={{"left":"-67px","top":"-117px","width":"541px","height":"360px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-orthopaedics.webp" alt="" style={{"left":"-67px","top":"-117px","width":"541px","height":"360px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-bone.svg" alt="" width="28" height="28" /></span>
@@ -140,7 +143,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/gynaecology">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-gynaecology.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-gynaecology.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-baby.svg" alt="" width="28" height="28" /></span>
@@ -156,7 +159,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/general-surgery">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-general-surgery.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-general-surgery.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-syringe.svg" alt="" width="28" height="28" /></span>
@@ -172,7 +175,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/ent">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-ent.webp" alt="" style={{"left":"-157px","top":"-126px","width":"569px","height":"380px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-ent.webp" alt="" style={{"left":"-157px","top":"-126px","width":"569px","height":"380px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img src="/assets/ear.svg" alt="" width="28" height="28" /></span>
@@ -188,7 +191,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/dental">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-dental.webp" alt="" style={{"left":"-83px","top":"-122px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-dental.webp" alt="" style={{"left":"-83px","top":"-122px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-tooth.svg" alt="" width="28" height="28" /></span>
@@ -204,7 +207,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/ophthalmology">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-ophthalmology.webp" alt="" style={{"left":"-99px","top":"-93px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-ophthalmology.webp" alt="" style={{"left":"-99px","top":"-93px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-eye.svg" alt="" width="28" height="28" /></span>
@@ -220,7 +223,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/ayurvedic">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-ayurvedic.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-ayurvedic.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-leaf.svg" alt="" width="28" height="28" /></span>
@@ -236,7 +239,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/laboratory">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-laboratory.webp" alt="" style={{"left":"-91px","top":"-170px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-laboratory.webp" alt="" style={{"left":"-91px","top":"-170px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-flask.svg" alt="" width="28" height="28" /></span>
@@ -252,7 +255,7 @@ export default function HomeContent() { return (<main id="main-content">
 
           <a className="dept-card" href="/departments/radiology">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-radiology.webp" alt="" style={{"left":"-13px","top":"-130px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-radiology.webp" alt="" style={{"left":"-13px","top":"-130px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-scan.svg" alt="" width="28" height="28" /></span>
@@ -269,123 +272,9 @@ export default function HomeContent() { return (<main id="main-content">
       </section>
 
       
-      <section className="outreach" id="camps">
-        <div className="pattern-band pattern-band-soft" aria-hidden="true"><img src="/assets/pattern-band.webp" alt="" /></div>
-        <div className="section-head">
-          <div className="eyebrow">
-            <span className="sprite sprite-diamond" aria-hidden="true"></span>
-            <span className="sprite sprite-line flip" aria-hidden="true"></span>
-            <span className="eyebrow-text">Community Outreach</span>
-            <span className="sprite sprite-line" aria-hidden="true"></span>
-            <span className="sprite sprite-diamond" aria-hidden="true"></span>
-          </div>
-          <h2>Upcoming Camps</h2>
-          <p className="lowercase">Join our free health screening camps and specialized clinical drives organized regularly for rural communities</p>
-        </div>
-        <div className="card-grid">
-          <a className="camp-card" href="/camps">
-            <div className="camp-media">
-              <img loading="lazy" decoding="async" src="/assets/camp-eye-checkup.webp" alt="" />
-              <span className="pill pill-light">Ophthalmology</span>
-              <span className="pill pill-dark">12th Mar, 2026</span>
-            </div>
-            <div className="camp-body">
-              <h3>Free Eye Check-up &amp; Cataract Surgery Camp</h3>
-              <p className="camp-location">at Main Hospital Campus</p>
-              <span className="camp-link">Read more</span>
-            </div>
-          </a>
-          <a className="camp-card" href="/camps">
-            <div className="camp-media">
-              <img loading="lazy" decoding="async" src="/assets/camp-eye-checkup.webp" alt="" />
-              <span className="pill pill-light">Ophthalmology</span>
-              <span className="pill pill-dark">12th Mar, 2026</span>
-            </div>
-            <div className="camp-body">
-              <h3>Free Eye Check-up &amp; Cataract Surgery Camp</h3>
-              <p className="camp-location">at Main Hospital Campus</p>
-              <span className="camp-link">Read more</span>
-            </div>
-          </a>
-          <a className="camp-card" href="/camps">
-            <div className="camp-media">
-              <img loading="lazy" decoding="async" src="/assets/camp-eye-checkup.webp" alt="" />
-              <span className="pill pill-light">Ophthalmology</span>
-              <span className="pill pill-dark">12th Mar, 2026</span>
-            </div>
-            <div className="camp-body">
-              <h3>Free Eye Check-up &amp; Cataract Surgery Camp</h3>
-              <p className="camp-location">at Main Hospital Campus</p>
-              <span className="camp-link">Read more</span>
-            </div>
-          </a>
-        </div>
-      </section>
+      <HospitalNews />
+      <section className="contact-section" id="camps"><div className="section-head"><h2>Hospital camps</h2><p>Explore photographs from our community health programmes. Contact reception for upcoming dates.</p><a className="btn btn-outline" href="/camps">View hospital camps</a></div></section>
 
-      
-      <section className="outreach" id="impact">
-        <div className="pattern-band pattern-band-soft" aria-hidden="true"><img src="/assets/pattern-band.webp" alt="" /></div>
-        <div className="section-head">
-          <div className="eyebrow">
-            <span className="sprite sprite-diamond" aria-hidden="true"></span>
-            <span className="sprite sprite-line flip" aria-hidden="true"></span>
-            <span className="eyebrow-text">Historical Impact</span>
-            <span className="sprite sprite-line" aria-hidden="true"></span>
-            <span className="sprite sprite-diamond" aria-hidden="true"></span>
-          </div>
-          <h2>Past Achievement &amp; Impact</h2>
-          <p className="lowercase">Reflecting our ongoing humanitarian commitment — delivering accessible care to thousands of rural families.</p>
-        </div>
-        <div className="card-grid">
-          <article className="impact-card">
-            <div className="impact-media"><span>Photo coming soon</span></div>
-            <div className="impact-body">
-              <h3>Free Hearing Aid Distribution Camp</h3>
-              <p>
-                Provided essential hearing support to rural communities, restoring communication for hundreds of
-                elderly residents.
-              </p>
-              <img className="impact-divider" src="/assets/card-divider.svg" alt="" width="378.667" height="1" />
-              <div className="impact-meta">
-                <div className="impact-stat"><strong>510</strong><span>Distributed</span></div>
-                <span className="impact-place">Palghar District, Maharashtra</span>
-              </div>
-            </div>
-          </article>
-          <article className="impact-card">
-            <div className="impact-media"><span>Photo coming soon</span></div>
-            <div className="impact-body">
-              <h3>Free Hearing Aid Distribution Camp</h3>
-              <p>
-                Provided essential hearing support to rural communities, restoring communication for hundreds of
-                elderly residents.
-              </p>
-              <img className="impact-divider" src="/assets/card-divider.svg" alt="" width="378.667" height="1" />
-              <div className="impact-meta">
-                <div className="impact-stat"><strong>510</strong><span>Distributed</span></div>
-                <span className="impact-place">Palghar District, Maharashtra</span>
-              </div>
-            </div>
-          </article>
-          <article className="impact-card">
-            <div className="impact-media"><span>Photo coming soon</span></div>
-            <div className="impact-body">
-              <h3>Free Hearing Aid Distribution Camp</h3>
-              <p>
-                Provided essential hearing support to rural communities, restoring communication for hundreds of
-                elderly residents.
-              </p>
-              <img className="impact-divider" src="/assets/card-divider.svg" alt="" width="378.667" height="1" />
-              <div className="impact-meta">
-                <div className="impact-stat"><strong>510</strong><span>Distributed</span></div>
-                <span className="impact-place">Palghar District, Maharashtra</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      
       <section className="motto" id="about">
         <div className="pattern-band pattern-band-top" aria-hidden="true"><img src="/assets/pattern-band.webp" alt="" /></div>
         <div className="motto-head">
@@ -399,52 +288,7 @@ export default function HomeContent() { return (<main id="main-content">
         <div className="pattern-band pattern-band-bottom" aria-hidden="true"><img src="/assets/pattern-band.webp" alt="" /></div>
       </section>
       
-      <section className="emergency" id="emergency" aria-labelledby="emergency-title">
-        <div className="emergency-card">
-          <div className="emergency-head">
-            <span className="emergency-icon"><img src="/assets/phone-call.svg" alt="" width="24" height="24" /></span>
-            <div>
-              <h2 id="emergency-title">Emergency Contact Numbers</h2>
-              <p>24×7 direct hospital reception lines for immediate care</p>
-            </div>
-          </div>
 
-          <ul className="emergency-list">
-            <li>
-              <a className="emergency-row" href="tel:+912423258666">
-                <span className="emergency-row-icon"><img src="/assets/icon-hospital.svg" alt="" width="28" height="28" /></span>
-                <span className="emergency-info">
-                  <span className="emergency-name">
-                    Sai Baba Hospital
-                    <span className="emergency-tag">Super Speciality</span>
-                  </span>
-                  <span className="emergency-desk">Reception Desk</span>
-                </span>
-                <span className="emergency-number">
-                  <img src="/assets/phone-call.svg" alt="" width="24" height="24" />
-                  02423 258666
-                  <img className="emergency-arrow" src="/assets/arrow-right.svg" alt="" width="28" height="28" />
-                </span>
-              </a>
-            </li>
-            <li>
-              <a className="emergency-row" href="tel:+912423258555">
-                <span className="emergency-row-icon"><img src="/assets/icon-hospital.svg" alt="" width="28" height="28" /></span>
-                <span className="emergency-info">
-                  <span className="emergency-name">
-                    Sainath Baba Hospital
-                    <span className="emergency-tag">General &amp; Charitable</span>
-                  </span>
-                  <span className="emergency-desk">Reception Desk</span>
-                </span>
-                <span className="emergency-number">
-                  <img src="/assets/phone-call.svg" alt="" width="24" height="24" />
-                  02423 258555
-                  <img className="emergency-arrow" src="/assets/arrow-right.svg" alt="" width="28" height="28" />
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+
+
     </main>); }

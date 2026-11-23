@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { LuMenu, LuX } from "react-icons/lu";
 import { LanguageSwitch, useLanguage } from "@/components/Language";
 const menus = {
-  Others: [{ href: "/resources", label: "All resources" }, { href: "/camps", label: "News & Events" }, { href: "/about#facilities", label: "Facilities" }, { href: "/blood-centre", label: "Blood Centre" }, { href: "/#pmjay", label: "Government Schemes" }],
-  "Patient Info": [{ href: "/patient-information", label: "Appointments & Admission" }, { href: "/patient-information", label: "OPD & IPD Information" }, { href: "/#pmjay", label: "PMJAY & Patient Support" }, { href: "/#emergency", label: "Emergency Contacts" }],
+  Others: [{ href: "/resources", label: "All resources" }, { href: "/camps", label: "News & Events" }, { href: "/about#facilities", label: "Facilities" }, { href: "/blood-centre", label: "Blood Centre" }, { href: "/hospital#pmjay", label: "Government Schemes" }],
+  "Patient Info": [{ href: "/patient-information#registration", label: "Patient registration" }, { href: "/patient-information", label: "Appointments & Admission" }, { href: "/patient-information", label: "OPD & IPD Information" }, { href: "/hospital#pmjay", label: "PMJAY & Patient Support" }, { href: "/#emergency", label: "Emergency Contacts" }],
 };
 export default function Header() {
   const { t } = useLanguage();

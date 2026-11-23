@@ -4,9 +4,10 @@ export const information = {
     title: "Patient information", eyebrow: "Patient support",
     intro: "Contact reception to confirm OPD timings, doctor availability, admission requirements and PMJAY eligibility before your visit.",
     cards: [
+      { title: "Registration & patient forms", text: "Register for a case paper at the hospital. Downloadable patient application forms are currently unavailable.", label: "Registration guidance", href: "/patient-information#registration", icon: "icon-hospital.svg" },
       { title: "Appointments & Admission", text: "For appointments, department enquiries and emergency assistance.", label: "Call reception", href: "tel:+912423258555", icon: "phone-call.svg" },
       { title: "Departments & Services", text: "Medical, surgical, diagnostic and community health services available at the hospital.", label: "Explore other departments", href: "/departments", icon: "dept-icon-stethoscope.svg" },
-      { title: "Government Schemes", text: "Cashless treatment for eligible patients under Pradhan Mantri Jan Arogya Yojana.", label: "Learn about PMJAY", href: "/#pmjay", icon: "about-icon-hand-heart.svg" },
+      { title: "Government Schemes", text: "Cashless treatment for eligible patients under Pradhan Mantri Jan Arogya Yojana.", label: "Learn about PMJAY", href: "/hospital#pmjay", icon: "about-icon-hand-heart.svg" },
     ],
   },
   "blood-centre": {
@@ -33,7 +34,7 @@ export const information = {
     cards: [
       { title: "Tele-medicine enquiry", text: "For appointments, department enquiries and emergency assistance.", label: "Call reception", href: "tel:+912423258555", icon: "phone-call.svg" },
       { title: "Departments & Services", text: "Medical, surgical, diagnostic and community health services available at the hospital.", label: "View all departments", href: "/departments", icon: "dept-icon-stethoscope.svg" },
-      { title: "Emergency Contacts", text: "24×7 direct hospital reception lines for immediate care", label: "Emergency Contacts", href: "#emergency", icon: "icon-hospital.svg" },
+      { title: "Emergency Contacts", text: "24×7 direct hospital reception lines for immediate care", label: "Emergency Contacts", href: "/#emergency", icon: "icon-hospital.svg" },
     ],
   },
   resources: {
@@ -54,7 +55,7 @@ export const information = {
     cards: [
       { title: "Free Eye Check-up & Cataract Surgery Camp", text: "We regularly run free eye check-up and cataract camps for rural communities, bringing eye care closer to the people who need it.", label: "Call reception", href: "tel:+912423258555", icon: "dept-icon-eye.svg" },
       { title: "Ophthalmology", text: "Eye examinations, vision care and cataract surgery to protect your sight.", label: "View the department", href: "/departments/ophthalmology", icon: "dept-icon-eye.svg" },
-      { title: "Past Achievement & Impact", text: "Reflecting our ongoing humanitarian commitment — delivering accessible care to thousands of rural families.", label: "View hospital impact", href: "/#impact", icon: "about-icon-hand-heart.svg" },
+      { title: "Past Achievement & Impact", text: "Reflecting our ongoing humanitarian commitment — delivering accessible care to thousands of rural families.", label: "View hospital impact", href: "/camps#camp-gallery", icon: "about-icon-hand-heart.svg" },
     ],
   },
 };

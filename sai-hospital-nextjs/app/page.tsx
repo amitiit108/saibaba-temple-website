@@ -1,3 +1,3 @@
-import HomeContent from "@/components/HomeContent";
+import TrustHome from "@/components/TrustHome";
 import { LocalizedContent } from "@/components/Language";
-export default function HomePage() { return <LocalizedContent><HomeContent /></LocalizedContent>; }
+export default function HomePage() { return <LocalizedContent><TrustHome /></LocalizedContent>; }

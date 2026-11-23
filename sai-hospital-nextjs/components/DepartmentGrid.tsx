@@ -20,7 +20,7 @@ export default function DepartmentGrid() { return (<section className="departmen
         <div className="dept-grid">
           <a className="dept-card" href="/departments/general-medicine">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-general-medicine.webp" alt="" style={{"left":"-12px","top":"-100px","width":"420px","height":"280px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-general-medicine.webp" alt="" style={{"left":"-12px","top":"-100px","width":"420px","height":"280px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-stethoscope.svg" alt="" width="28" height="28" /></span>
@@ -36,7 +36,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/orthopaedics">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-orthopaedics.webp" alt="" style={{"left":"-67px","top":"-117px","width":"541px","height":"360px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-orthopaedics.webp" alt="" style={{"left":"-67px","top":"-117px","width":"541px","height":"360px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-bone.svg" alt="" width="28" height="28" /></span>
@@ -52,7 +52,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/gynaecology">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-gynaecology.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-gynaecology.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-baby.svg" alt="" width="28" height="28" /></span>
@@ -68,7 +68,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/general-surgery">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-general-surgery.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-general-surgery.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-syringe.svg" alt="" width="28" height="28" /></span>
@@ -84,7 +84,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/ent">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-ent.webp" alt="" style={{"left":"-157px","top":"-126px","width":"569px","height":"380px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-ent.webp" alt="" style={{"left":"-157px","top":"-126px","width":"569px","height":"380px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img src="/assets/ear.svg" alt="" width="28" height="28" /></span>
@@ -100,7 +100,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/dental">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-dental.webp" alt="" style={{"left":"-83px","top":"-122px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-dental.webp" alt="" style={{"left":"-83px","top":"-122px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-tooth.svg" alt="" width="28" height="28" /></span>
@@ -116,7 +116,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/ophthalmology">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-ophthalmology.webp" alt="" style={{"left":"-99px","top":"-93px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-ophthalmology.webp" alt="" style={{"left":"-99px","top":"-93px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-eye.svg" alt="" width="28" height="28" /></span>
@@ -132,7 +132,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/ayurvedic">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-ayurvedic.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-ayurvedic.webp" alt="" style={{"left":"-75px","top":"-122px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-leaf.svg" alt="" width="28" height="28" /></span>
@@ -148,7 +148,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/laboratory">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-laboratory.webp" alt="" style={{"left":"-91px","top":"-170px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-laboratory.webp" alt="" style={{"left":"-91px","top":"-170px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-flask.svg" alt="" width="28" height="28" /></span>
@@ -164,7 +164,7 @@ export default function DepartmentGrid() { return (<section className="departmen
 
           <a className="dept-card" href="/departments/radiology">
             <div className="dept-media">
-              <img loading="lazy" decoding="async" src="/assets/dept-radiology.webp" alt="" style={{"left":"-13px","top":"-130px","width":"523px","height":"348px"}} />
+              <img loading="lazy" decoding="async" src="/images/hospitals/dept-radiology.webp" alt="" style={{"left":"-13px","top":"-130px","width":"523px","height":"348px"}} />
             </div>
             <div className="dept-body">
               <span className="dept-icon"><img loading="lazy" decoding="async" src="/assets/dept-icon-scan.svg" alt="" width="28" height="28" /></span>
