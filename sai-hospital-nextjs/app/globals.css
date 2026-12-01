@@ -2147,3 +2147,12 @@ img {
     right: 16px;
   }
 }
+
+/* Keep mobile quick actions in one reserved toolbar, away from page controls. */
+@media (max-width: 600px) {
+  body { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-action-dock { position: fixed; inset: auto 0 0; height: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 40; background: #fff8ef; border-top: 1px solid #e7d7c5; box-shadow: 0 -3px 16px #40210c0d; pointer-events: none; }
+  .mobile-action-dock .fab { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; pointer-events: auto; }
+  .mobile-action-dock .fab-maps { right: 80px; }
+  .mobile-action-dock .fab-whatsapp { right: 16px; }
+}
