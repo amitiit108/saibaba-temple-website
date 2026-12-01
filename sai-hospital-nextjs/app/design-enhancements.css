@@ -1,6 +1,6 @@
 /* Next.js integration: supplied design tokens and layout live in globals.css. */
 .donation-form label { display: grid; gap: 8px; width: 100%; font-weight: 500; }
-.donation-form input:not([type='checkbox']), .donation-form textarea { width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--orange-300); border-radius: 8px; font: inherit; background: white; color: var(--orange-900); }
+.donation-form input:not([type='checkbox']), .donation-form textarea, .donation-form select { width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--orange-300); border-radius: 8px; font: inherit; background: white; color: var(--orange-900); }
 .donation-form textarea { resize: vertical; }
 .donation-form .donation-consent { display: flex; align-items: flex-start; gap: 12px; line-height: 1.6; }
 .donation-consent input { margin-top: 6px; flex-shrink: 0; }
@@ -228,3 +228,8 @@ html[lang='mr'] .hero-copy h1 { font-size: 42px; }
   .site-header.trust-header .brand { grid-column: 1 / -1; }
   .main-nav.mobile-open { top: 100%; max-height: calc(100dvh - 144px); }
 }
+
+.baba-header-photo { flex: 0 0 64px; width: 64px; height: 72px; overflow: hidden; border-radius: 8px; border: 1px solid #dfc78f; position: relative; }
+.baba-header-photo img { position: absolute; max-width: none; width: auto; height: 145%; right: 0; top: 0; }
+@media (max-width: 600px) { .desktop-call-number { display: none; } .baba-header-photo { flex-basis: 48px; width: 48px; height: 56px; } .mobile-action-dock .fab-maps { right: 16px; } }
+@media (max-width: 420px) { .site-header.trust-header .brand { grid-column: 1; } .trust-header .baba-header-photo { grid-column: 2; grid-row: 1; justify-self: end; } }

@@ -22,7 +22,7 @@ export default function TrustHome() {
       </div>
     </section>
     <section className="contact-section" aria-labelledby="leadership-title">
-      <div className="section-head"><h2 id="leadership-title">Trust &amp; Medical Leadership</h2></div>
+      <div className="section-head"><h2 id="leadership-title">Hospital management</h2></div>
       <div className="hospital-choice-grid">
         <article className="contact-card"><h2>Shri Goraksh Gadilkar (I.A.S.)</h2><p>Chief Executive Officer</p><p>Shree Saibaba Sansthan Trust, Shirdi</p></article>
         <article className="contact-card"><h2>Dr. Pritam Wadgave</h2><p>Medical Director</p><p>Shree Saibaba Sansthan Trust hospitals</p></article>
