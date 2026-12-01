@@ -1,4 +1,5 @@
 "use client";
+import { HospitalPhone } from "./HospitalDetails";
 import { useHospital } from "@/components/HospitalContext";
 import { hospitals } from "@/lib/hospitals";
 import { LuMapPin, LuMail, LuPhone, LuHeartHandshake, LuClipboardList } from "react-icons/lu";
@@ -10,10 +11,10 @@ export default function ContactContent() {
     <section className="contact-section" id="contact-options">
       <div className="contact-grid">
         <a className="contact-card" href={data.maps} target="_blank" rel="noopener noreferrer"><span className="facility-icon"><LuMapPin aria-hidden="true" /></span><h2>Visit the hospital</h2><p>{data.name}<br />{data.address}<br />Po. Shirdi, Tal. Rahata<br />Dist. Ahilyanagar, MS – 423109</p><span className="contact-link">Get directions →</span></a>
-        <a className="contact-card" href={data.tel}><span className="facility-icon"><LuPhone aria-hidden="true" /></span><h2>Call reception</h2><p className="contact-phone">{data.phone}</p><p>For appointments, department enquiries and emergency assistance.</p><span className="contact-link">Call the hospital<span className="desktop-call-number"> — {data.phone}</span> →</span></a>
+        <article className="contact-card"><span className="facility-icon"><LuPhone aria-hidden="true" /></span><h2>Call reception</h2><p className="contact-phone">{data.phone}</p><p>For appointments, department enquiries and emergency assistance.</p><HospitalPhone className="contact-link">Call the hospital →</HospitalPhone></article>
         <a className="contact-card" href={`mailto:${data.email}`}><span className="facility-icon"><LuMail aria-hidden="true" /></span><h2>Email us</h2><p>{data.email}</p><p>For non-urgent enquiries. Please avoid sending confidential medical records by email.</p><span className="contact-link">Open email →</span></a>
       </div>
-      <section className="contact-information" id="patient-information"><span className="facility-icon"><LuClipboardList aria-hidden="true" /></span><h2>Patient information</h2><p>Contact reception to confirm OPD timings, doctor availability, admission requirements and PMJAY eligibility before your visit.</p><a className="btn btn-primary btn-lg" href={data.tel}>Ask about your visit</a></section>
+      <section className="contact-information" id="patient-information"><span className="facility-icon"><LuClipboardList aria-hidden="true" /></span><h2>Patient information</h2><p>Contact reception to confirm OPD timings, doctor availability, admission requirements and PMJAY eligibility before your visit.</p><HospitalPhone className="btn btn-primary btn-lg">Ask about your visit</HospitalPhone></section>
       <section className="contact-information" id="donation"><span className="facility-icon"><LuHeartHandshake aria-hidden="true" /></span><h2>Support compassionate care</h2><p>For donations, contact the hospital for the official Shree Saibaba Sansthan Trust donation process. No payment is collected on this website.</p><a className="btn btn-outline btn-lg" href={`mailto:${data.email}?subject=Donation%20enquiry`}>Enquire about donations</a></section>
     </section>
     

@@ -11,7 +11,7 @@ export function PatientSupport() {
     <ol className="admission-steps">{admissionSteps.map((step, index) => <li key={step}><span aria-hidden="true">{index + 1}</span><h3>{step}</h3></li>)}</ol>
     <div className="hospital-choice-grid">
       <article className="contact-card"><h3>Patient welfare</h3><p>Free tea, milk and food are provided twice a day.</p></article>
-      <article className="contact-card" id="registration"><h3>Registration &amp; forms</h3><p>Register for a case paper at the hospital. Downloadable patient application forms are currently unavailable.</p><a className="contact-link" href="tel:+912423258555">Contact reception: 02423-258555</a></article>
+      <article className="contact-card" id="registration"><h3>Registration &amp; forms</h3><p>Register for a case paper at the hospital. Downloadable patient application forms are currently unavailable.</p><HospitalPhone className="contact-link" showNumber>Contact reception: </HospitalPhone></article>
     </div>
   </section></LocalizedContent>;
 }
