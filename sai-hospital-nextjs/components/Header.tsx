@@ -25,7 +25,7 @@ export default function Header() {
   }, []);
   useEffect(() => { document.body.classList.toggle("menu-open", mobile); return () => document.body.classList.remove("menu-open"); }, [mobile]);
   const close = () => { setOpen(null); setMobile(false); };
-  if (pathname === "/") return <header className="site-header trust-header"><Link className="brand" href="/"><img src="/assets/trust-logo.webp" alt={t("Shree Saibaba Sansthan Trust")} width="40" height="40" /><span>{t("Shree Saibaba Sansthan Trust, Shirdi")}</span></Link><span className="baba-header-photo"><img src="/images/baba-header.png" alt={t("Shree Sai Baba")} width="390" height="275" /></span><LanguageSwitch /></header>;
+  if (pathname === "/") return <header className="site-header trust-header"><Link className="brand" href="/"><img src="/assets/trust-logo.webp" alt={t("Shree Saibaba Sansthan Trust")} width="40" height="40" /><span>{t("Shree Saibaba Sansthan Trust, Shirdi")}</span></Link><LanguageSwitch /></header>;
   return <header ref={header} className="site-header" onKeyDown={event => { if (event.key === "Escape") { header.current?.querySelector<HTMLButtonElement>(mobile ? ".menu-toggle" : "[aria-expanded=true]")?.focus(); close(); } }}>
     <Link className="brand" href={`/hospital?hospital=${hospital}`} onClick={close} aria-label={t(hospitalName)}><img src="/assets/trust-logo.webp" alt={t("Shree Saibaba Sansthan Trust")} width="40" height="40" /><span>{t(hospitalName)}</span></Link>
     <nav id="primary-navigation" className={mobile ? "main-nav mobile-open" : "main-nav"} aria-label={t("Primary navigation")}>

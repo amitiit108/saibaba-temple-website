@@ -6,7 +6,7 @@ import { SaibabaServices } from "./SaibabaContent";
 import { hospitals } from "@/lib/hospitals";
 export function HospitalPhone({ children, className, showNumber = false }: { children?: ReactNode; className?: string; showNumber?: boolean }) {
   const data = hospitals[useHospital()];
-  return <a className={className} href={data.tel}>{children}{showNumber ? data.phone : <span className="desktop-call-number">{` — ${data.phone}`}</span>}</a>;
+  return <><span className="desktop-reception">{children}{showNumber ? data.phone : ` — ${data.phone}`}</span><a className={[className, "mobile-reception-call"].filter(Boolean).join(" ")} href={data.tel}>{children}{showNumber && data.phone}</a></>;
 }
 export function HospitalImage() { const data = hospitals[useHospital()]; const {t} = useLanguage(); return <img src={data.image} alt={t(data.name)} />; }
 export function SainathOnly({children}: {children: ReactNode}) { return useHospital() === "sainath" ? children : null; }
