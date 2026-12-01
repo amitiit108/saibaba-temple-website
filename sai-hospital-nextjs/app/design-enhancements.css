@@ -212,3 +212,19 @@ html[lang='mr'] .hero-copy h1 { font-size: 42px; }
 .trust-header { justify-content: space-between; }
 .trust-header .brand { flex: 1; min-width: 0; }
 .trust-header .brand span { white-space: normal; }
+
+/* Keep contact numbers and email addresses distinct on narrow screens. */
+.footer-list li > div > a { display: flex; overflow-wrap: anywhere; }
+
+/* Localised labels may wrap instead of overflowing a phone-sized card. */
+.contact-card .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+@media (max-width: 420px) {
+  .site-header { height: auto; min-height: 116px; display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px 12px; padding-block: 12px; }
+  .site-header .brand { grid-column: 1; grid-row: 1; width: 100%; font-size: 16px; line-height: 21px; }
+  .site-header .brand img { flex-shrink: 0; }
+  .site-header .brand span { white-space: normal; overflow-wrap: break-word; }
+  .site-header .menu-toggle { grid-column: 2; grid-row: 1; }
+  .site-header > .language-switch { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+  .site-header.trust-header .brand { grid-column: 1 / -1; }
+  .main-nav.mobile-open { top: 100%; max-height: calc(100dvh - 144px); }
+}

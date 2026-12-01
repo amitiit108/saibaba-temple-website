@@ -1,5 +1,11 @@
 // English source, Hindi, Marathi. Keep customer facts and figures unchanged across locales.
 export const sharedTranslations: readonly (readonly [string, string, string])[] = [
+  ["Call", "कॉल करें", "फोन करा"],
+  ["Find the hospital on Google Maps", "गूगल मैप्स पर अस्पताल खोजें", "गूगल मॅप्सवर रुग्णालय शोधा"],
+  ["Find our hospitals on Google Maps", "गूगल मैप्स पर हमारे अस्पताल खोजें", "गूगल मॅप्सवर आमची रुग्णालये शोधा"],
+  ["Call reception:", "रिसेप्शन को कॉल करें:", "स्वागतकक्षाला फोन करा:"],
+  ["Contact reception:", "रिसेप्शन से संपर्क करें:", "स्वागतकक्षाशी संपर्क करा:"],
+  ["Shirdi", "शिर्डी", "शिर्डी"],
   ["Specialist care since 2006", "2006 से विशेषज्ञ देखभाल", "2006 पासून विशेषोपचार"],
   ["Advanced care with compassion", "करुणा के साथ उन्नत देखभाल", "करुणेसह प्रगत उपचार"],
   ["Established on 15 May 2006, Shri Saibaba Super Speciality Hospital provides specialist treatment and diagnostic services in Shirdi, with support for patients from economically disadvantaged communities.", "15 मई 2006 को स्थापित श्री साईबाबा सुपर स्पेशलिटी अस्पताल शिर्डी में विशेषज्ञ उपचार और निदान सेवाएँ प्रदान करता है तथा आर्थिक रूप से वंचित समुदायों के रोगियों की सहायता करता है।", "15 मे 2006 रोजी स्थापन झालेले श्री साईबाबा सुपर स्पेशालिटी रुग्णालय शिर्डी येथे विशेषोपचार व निदान सेवा पुरवते आणि आर्थिकदृष्ट्या वंचित समाजातील रुग्णांना सहाय्य करते."],
