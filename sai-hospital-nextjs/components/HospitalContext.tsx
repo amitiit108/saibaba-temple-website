@@ -1,8 +1,13 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { createContext, useContext, useEffect, useState, Suspense, type ReactNode } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 
-type Hospital = "sainath" | "saibaba";
+import { hospitals, type Hospital } from "@/lib/hospitals";
+function HospitalQuery({ select }: { select: (hospital: Hospital) => void }) {
+ const search = useSearchParams();
+ useEffect(() => { const value = search.get("hospital"); if(value === "saibaba" || value === "sainath") { select(value); try { sessionStorage.setItem("selected-hospital", value); } catch {} } }, [search, select]);
+ return null;
+}
 const HospitalContext = createContext<Hospital>("sainath");
 export function HospitalProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -15,6 +20,11 @@ export function HospitalProvider({ children }: { children: ReactNode }) {
     setHospital(selected);
     try { sessionStorage.setItem("selected-hospital", selected); } catch {}
   }, [pathname]);
-  return <HospitalContext.Provider value={hospital}>{children}</HospitalContext.Provider>;
+  useEffect(() => {
+    const name = pathname === "/" ? "Shree Saibaba Sansthan Trust Hospitals, Shirdi" : hospitals[hospital].name;
+    const page = pathname === "/hospital" || pathname === "/" ? "" : pathname === "/about" ? "About us" : pathname === "/contact" ? "Contact & Appointments" : pathname === "/departments" ? "Departments & Services" : pathname.split("/").filter(Boolean).at(-1)?.replaceAll("-", " ");
+    document.title = page ? `${page} | ${name}` : name;
+  }, [pathname, hospital]);
+  return <HospitalContext.Provider value={hospital}><Suspense fallback={null}><HospitalQuery select={setHospital} /></Suspense>{children}</HospitalContext.Provider>;
 }
 export function useHospital() { return useContext(HospitalContext); }

@@ -13,6 +13,7 @@ export default function Header() {
   const { t } = useLanguage();
   const pathname = usePathname();
   const hospital = useHospital();
+  const selectedHref = (href: string) => href.startsWith("/") && href !== "/" && !href.includes("hospital=") ? href.split("#")[0] + `?hospital=${hospital}` + (href.includes("#") ? "#" + href.split("#")[1] : "") : href;
   const hospitalName = hospital === "saibaba" ? "Shri Saibaba Super Speciality Hospital" : "Shree Sainath Hospital";
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
@@ -28,15 +29,15 @@ export default function Header() {
   return <header ref={header} className="site-header" onKeyDown={event => { if (event.key === "Escape") { header.current?.querySelector<HTMLButtonElement>(mobile ? ".menu-toggle" : "[aria-expanded=true]")?.focus(); close(); } }}>
     <Link className="brand" href={`/hospital?hospital=${hospital}`} onClick={close} aria-label={t(hospitalName)}><img src="/assets/trust-logo.webp" alt={t("Shree Saibaba Sansthan Trust")} width="40" height="40" /><span>{t(hospitalName)}</span></Link>
     <nav id="primary-navigation" className={mobile ? "main-nav mobile-open" : "main-nav"} aria-label={t("Primary navigation")}>
-      {[{ href: `/hospital?hospital=${hospital}`, label: "Home" }, { href: "/about", label: "About us" }, { href: "/departments", label: "Departments" }].map(item => <Link key={item.href} className="nav-link" href={item.href} aria-current={pathname === item.href || (item.href === "/departments" && pathname.startsWith("/departments/")) ? "page" : undefined} onClick={close}>{t(item.label)}</Link>)}
+      {[{ href: `/hospital?hospital=${hospital}`, label: "Home" }, { href: "/about", label: "About us" }, { href: "/departments", label: "Departments" }].map(item => <Link key={item.href} className="nav-link" href={selectedHref(item.href)} aria-current={pathname === item.href.split("?")[0] || (item.href === "/departments" && pathname.startsWith("/departments/")) ? "page" : undefined} onClick={close}>{t(item.label)}</Link>)}
       {Object.entries(menus).map(([label, items]) => <div className="nav-menu" key={label} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(null); }}>
         <button className="nav-link nav-dropdown" type="button" aria-expanded={open === label} aria-controls={open === label ? `menu-${label.replaceAll(" ", "-")}` : undefined} onClick={() => setOpen(open === label ? null : label)}>{t(label)}<span className="caret"><img src="/assets/caret-down.svg" alt="" width="24" height="24" /></span></button>
-        {open === label && <ul className="nav-menu-panel" id={`menu-${label.replaceAll(" ", "-")}`}>{items.map(item => <li key={item.label}><Link href={item.href} onClick={close}>{t(item.label)}</Link></li>)}</ul>}
+        {open === label && <ul className="nav-menu-panel" id={`menu-${label.replaceAll(" ", "-")}`}>{items.map(item => <li key={item.label}><Link href={selectedHref(item.href)} onClick={close}>{t(item.label)}</Link></li>)}</ul>}
       </div>)}
-      <Link className="nav-link" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={close}>{t("Contact")}</Link>
-      <div className="mobile-actions"><Link className="btn btn-outline btn-sm" href="/tele-medicine" onClick={close}>{t("Tele-medicine enquiry")}</Link><Link className="btn btn-primary btn-sm" href="/donation" onClick={close}>{t("Donate")}</Link></div>
+      <Link className="nav-link" href={selectedHref("/contact")} aria-current={pathname === "/contact" ? "page" : undefined} onClick={close}>{t("Contact")}</Link>
+      <div className="mobile-actions"><Link className="btn btn-outline btn-sm" href={selectedHref("/tele-medicine")} onClick={close}>{t("Tele-medicine enquiry")}</Link><Link className="btn btn-primary btn-sm" href={selectedHref("/donation")} onClick={close}>{t("Donate")}</Link></div>
     </nav>
-    <div className="header-actions"><Link className="btn btn-outline btn-sm" href="/tele-medicine"><span className="btn-icon"><img src="/assets/phone-call.svg" alt="" width="24" height="24" /></span>{t("Tele-medicine")}</Link><Link className="btn btn-primary btn-sm" href="/donation"><span className="btn-icon"><img src="/assets/coins.svg" alt="" width="18" height="18" /></span>{t("Donate")}</Link></div>
+    <div className="header-actions"><Link className="btn btn-outline btn-sm" href={selectedHref("/tele-medicine")}><span className="btn-icon"><img src="/assets/phone-call.svg" alt="" width="24" height="24" /></span>{t("Tele-medicine")}</Link><Link className="btn btn-primary btn-sm" href={selectedHref("/donation")}><span className="btn-icon"><img src="/assets/coins.svg" alt="" width="18" height="18" /></span>{t("Donate")}</Link></div>
     <LanguageSwitch />
     <button className="menu-toggle" aria-label={t(mobile ? "Close navigation" : "Open navigation")} aria-expanded={mobile} aria-controls="primary-navigation" onClick={() => { setMobile(!mobile); setOpen(null); }}>{mobile ? <LuX /> : <LuMenu />}</button>
   </header>;

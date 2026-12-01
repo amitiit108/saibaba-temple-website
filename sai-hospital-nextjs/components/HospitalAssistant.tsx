@@ -1,12 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { LuMessageCircle, LuRotateCcw, LuSend, LuX } from "react-icons/lu";
+import { useHospital } from "./HospitalContext";
+import { hospitals } from "@/lib/hospitals";
 import { useLanguage } from "@/components/Language";
 import { assistantTopics, matchAssistantTopic } from "@/lib/hospital-assistant";
 import styles from "./HospitalAssistant.module.css";
 
 export default function HospitalAssistant() {
   const { locale } = useLanguage();
+  const hospital = useHospital(); const data = hospitals[hospital];
   const [language, setLanguage] = useState(locale);
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
@@ -34,7 +37,7 @@ export default function HospitalAssistant() {
         <p className={styles.reply}>{pick("Welcome. I can help you find hospital services, admission guidance, donations and health camps. Choose a topic or type a question.", "स्वागत है। अस्पताल सेवाओं, भर्ती, दान और स्वास्थ्य शिविरों की जानकारी के लिए विषय चुनें या सवाल लिखें।", "स्वागत आहे. रुग्णालय सेवा, प्रवेश, देणगी व आरोग्य शिबिरांच्या माहितीसाठी विषय निवडा किंवा प्रश्न विचारा.")}</p>
         {messages.map((message, index) => {
           const topic = assistantTopics.find(item => item.id === message.topic);
-          return <div key={index}><p className={styles.question}>{message.question}</p><div className={styles.reply}>{topic ? <><p>{topic.answer[lang]}</p><a href={topic.href}>{topic.title[lang]} →</a></> : <><p>{message.topic === "clinical" ? pick("I cannot assess symptoms or provide medical advice. For emergency or ambulance assistance, call Shree Sainath Hospital on 02423-258555 or seek immediate in-person medical care.", "मैं लक्षणों का आकलन या चिकित्सा सलाह नहीं दे सकता। आपातकाल या एम्बुलेंस सहायता के लिए श्री साईनाथ अस्पताल को 02423-258555 पर कॉल करें या तुरंत चिकित्सा सहायता लें।", "मी लक्षणांचे निदान किंवा वैद्यकीय सल्ला देऊ शकत नाही. आपत्कालीन किंवा रुग्णवाहिका मदतीसाठी श्री साईनाथ रुग्णालयाला 02423-258555 वर संपर्क करा किंवा त्वरित प्रत्यक्ष वैद्यकीय मदत घ्या.") : pick("I don’t have confirmed information for that question. Please choose a topic below or contact reception for help.", "इस प्रश्न की पुष्ट जानकारी मेरे पास नहीं है। नीचे विषय चुनें या रिसेप्शन से संपर्क करें।", "या प्रश्नाची खात्रीशीर माहिती माझ्याकडे नाही. खालील विषय निवडा किंवा रिसेप्शनशी संपर्क करा.")}</p><a href="tel:+912423258555">02423-258555</a></>}</div></div>;
+          return <div key={index}><p className={styles.question}>{message.question}</p><div className={styles.reply}>{topic ? <><p>{hospital === "saibaba" && ["admission", "welfare"].includes(topic.id) ? pick("Contact reception for admission and patient support arrangements.", "भर्ती और रोगी सहायता के लिए रिसेप्शन से संपर्क करें।", "प्रवेश व रुग्ण सहाय्यासाठी रिसेप्शनशी संपर्क करा.") : hospital === "saibaba" && topic.id === "location" ? `${data.name}, ${data.address}, Shirdi 423109. ${data.phone}` : topic.answer[lang].replaceAll("02423-258555", data.phone)}</p><a href={topic.href}>{topic.title[lang]} →</a></> : <><p>{message.topic === "clinical" ? pick("I cannot assess symptoms or provide medical advice. For emergency or ambulance assistance, call the hospital reception or seek immediate in-person medical care.", "मैं लक्षणों का आकलन या चिकित्सा सलाह नहीं दे सकता। आपातकाल या एम्बुलेंस सहायता के लिए अस्पताल के रिसेप्शन पर कॉल करें या तुरंत चिकित्सा सहायता लें।", "मी लक्षणांचे निदान किंवा वैद्यकीय सल्ला देऊ शकत नाही. आपत्कालीन किंवा रुग्णवाहिका मदतीसाठी रुग्णालयाच्या रिसेप्शनशी संपर्क करा किंवा त्वरित प्रत्यक्ष वैद्यकीय मदत घ्या.") : pick("I don’t have confirmed information for that question. Please choose a topic below or contact reception for help.", "इस प्रश्न की पुष्ट जानकारी मेरे पास नहीं है। नीचे विषय चुनें या रिसेप्शन से संपर्क करें।", "या प्रश्नाची खात्रीशीर माहिती माझ्याकडे नाही. खालील विषय निवडा किंवा रिसेप्शनशी संपर्क करा.")}</p><a href={data.tel}>{data.phone}</a></>}</div></div>;
         })}
       </div>
       <div className={styles.topics}>{assistantTopics.map(topic => <button type="button" key={topic.id} onClick={() => send(topic.title[lang], topic.id)}>{topic.title[lang]}</button>)}</div>

@@ -1,7 +1,11 @@
+"use client";
+import { LocalizedContent } from "./Language";
+import { useHospital } from "./HospitalContext";
+import SaibabaContent from "./SaibabaContent";
 import HospitalNews from "@/components/HospitalNews";
 import PMJAYDetails from "./PMJAYDetails";
 // Markup imported from the supplied design package.
-export default function HomeContent() { return (<main id="main-content">
+export default function HomeContent() { const hospital = useHospital(); if (hospital === "saibaba") return <SaibabaContent />; return (<LocalizedContent><main id="main-content">
       
       <section className="hero" id="home">
         <div className="hero-photo" aria-hidden="true">
@@ -293,4 +297,4 @@ export default function HomeContent() { return (<main id="main-content">
 
 
 
-    </main>); }
+    </main></LocalizedContent>); }

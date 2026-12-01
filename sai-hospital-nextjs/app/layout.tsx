@@ -10,14 +10,14 @@ import HospitalAssistant from "@/components/HospitalAssistant";
 import { HospitalProvider } from "@/components/HospitalContext";
 
 export const metadata: Metadata = {
-  title: { default: "Shree Sainath Hospital, Shirdi", template: "%s | Shree Sainath Hospital" },
-  description: "Since 1964, Shree Sainath Hospital has provided free and affordable medical care to every family, including cashless treatment under PMJAY.",
-  applicationName: "Shree Sainath Hospital",
+  title: { default: "Shree Saibaba Sansthan Trust Hospitals, Shirdi", template: "%s | SSST Hospitals, Shirdi" },
+  description: "Explore Shri Saibaba Super Speciality Hospital and Shree Sainath Hospital, Shirdi.",
+  applicationName: "SSST Hospitals",
   keywords: ["Shree Sainath Hospital", "Shirdi hospital", "Shree Saibaba Hospital", "healthcare", "PMJAY"],
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    title: "Shree Sainath Hospital, Shirdi",
+    title: "Shree Saibaba Sansthan Trust Hospitals, Shirdi",
     description: "Accessible, compassionate healthcare from Shree Saibaba Sansthan Trust."
   }
 };

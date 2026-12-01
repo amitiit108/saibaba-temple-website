@@ -1,9 +1,10 @@
 "use client";
 import { usePathname } from "next/navigation";
+import { hospitals } from "@/lib/hospitals";
 import { useHospital } from "./HospitalContext";
 import { LocalizedContent } from "./Language";
 // Markup imported from the supplied design package.
-export default function Footer() { const hospital = useHospital(); const landing = usePathname() === "/"; return (<LocalizedContent><footer className="site-footer" id="contact">
+export default function Footer() { const hospital = useHospital(); const landing = usePathname() === "/"; const data = hospitals[hospital]; return (<LocalizedContent><footer className="site-footer" id="contact">
       <div className="footer-rangoli" aria-hidden="true"><img src="/assets/rangoli-strip.webp" alt="" /></div>
 
       <div className="footer-inner">
@@ -14,7 +15,7 @@ export default function Footer() { const hospital = useHospital(); const landing
               <span>{landing ? "Shree Saibaba Sansthan Trust, Shirdi" : hospital === "saibaba" ? "Shri Saibaba Super Speciality Hospital" : "Shree Sainath Hospital"}</span>
             </a>
             <address>
-              {hospital === "saibaba" && !landing ? "Manmad–Ahmednagar Main Road" : "200 Rooms, Near Dwarawati Bhakti Niwas"}<br />
+              {landing ? "Shirdi" : data.address}<br />
               Po. Shirdi, Tal. Rahata<br />
               Dist. Ahilyanagar, MS – 423109
             </address>
@@ -22,23 +23,7 @@ export default function Footer() { const hospital = useHospital(); const landing
 
           <div className="footer-col">
             <h2 className="footer-heading">Contact</h2>
-            <ul className="footer-list">
-              <li>
-                <a href={hospital === "saibaba" && !landing ? "tel:+912423258666" : "tel:+912423258555"}>
-                  <img src="/assets/footer-phone.svg" alt="" width="24" height="24" />
-                  <span><span className="footer-label">Phone</span>{hospital === "saibaba" && !landing ? "02423-258666" : "02423-258555"}</span>
-                </a>
-              </li>
-              <li>
-                <a href={hospital === "saibaba" && !landing ? "mailto:saibaba.hospital@sai.org.in" : "mailto:sainath.hospital@sai.org.in"}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <path d="m3 7 9 6 9-6" />
-                  </svg>
-                  <span><span className="footer-label">Email</span>{hospital === "saibaba" && !landing ? "saibaba.hospital@sai.org.in" : "sainath.hospital@sai.org.in"}</span>
-                </a>
-              </li>
-            </ul>
+            <ul className="footer-list">{(landing ? [hospitals.saibaba, hospitals.sainath] : [data]).map(item => <li key={item.email}><div><span className="footer-label">{item.name}</span><a href={item.tel}>{item.phone}</a><a href={`mailto:${item.email}`}>{item.email}</a></div></li>)}</ul>
           </div>
 
           <nav className="footer-col" aria-label="Quick links">
@@ -74,7 +59,7 @@ export default function Footer() { const hospital = useHospital(); const landing
         </div>
 
         <p className="footer-copy">
-          © 2026 Shri Saibaba Sansthan Trust — Shree Sainath Hospital, Shirdi. All rights reserved.
+          © 2026 Shri Saibaba Sansthan Trust, Shirdi. All rights reserved.
         </p>
       </div>
     </footer></LocalizedContent>); }

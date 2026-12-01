@@ -34,7 +34,7 @@ export const information = {
     cards: [
       { title: "Tele-medicine enquiry", text: "For appointments, department enquiries and emergency assistance.", label: "Call reception", href: "tel:+912423258555", icon: "phone-call.svg" },
       { title: "Departments & Services", text: "Medical, surgical, diagnostic and community health services available at the hospital.", label: "View all departments", href: "/departments", icon: "dept-icon-stethoscope.svg" },
-      { title: "Emergency Contacts", text: "24×7 direct hospital reception lines for immediate care", label: "Emergency Contacts", href: "/#emergency", icon: "icon-hospital.svg" },
+      { title: "Emergency Contacts", text: "24×7 direct hospital reception lines for immediate care", label: "Emergency Contacts", href: "#footer-emergency-title", icon: "icon-hospital.svg" },
     ],
   },
   resources: {

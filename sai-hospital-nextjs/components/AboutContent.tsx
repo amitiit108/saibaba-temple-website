@@ -1,5 +1,9 @@
+"use client";
+import { LocalizedContent } from "./Language";
+import { useHospital } from "./HospitalContext";
+import SaibabaContent from "./SaibabaContent";
 // Markup imported from the supplied design package.
-export default function AboutContent() { return (<main id="main-content">
+export default function AboutContent() { const hospital = useHospital(); if (hospital === "saibaba") return <SaibabaContent about />; return (<LocalizedContent><main id="main-content">
       
       <section className="dept-hero about-hero">
         <div className="dept-hero-inner">
@@ -145,4 +149,4 @@ export default function AboutContent() { return (<main id="main-content">
 
       
 
-    </main>); }
+    </main></LocalizedContent>); }

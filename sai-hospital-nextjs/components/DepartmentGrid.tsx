@@ -1,5 +1,9 @@
+"use client";
+import { LocalizedContent } from "./Language";
+import { useHospital } from "./HospitalContext";
+import { SaibabaServices } from "./SaibabaContent";
 // Markup imported from the supplied design package.
-export default function DepartmentGrid() { return (<section className="departments" id="departments">
+export default function DepartmentGrid() { if (useHospital() === "saibaba") return <SaibabaServices />; return (<LocalizedContent><section className="departments" id="departments">
         <div className="section-head">
           <div className="eyebrow">
             <span className="sprite sprite-diamond" aria-hidden="true"></span>
@@ -178,4 +182,4 @@ export default function DepartmentGrid() { return (<section className="departmen
             </div>
           </a>
         </div>
-      </section>); }
+      </section></LocalizedContent>); }
