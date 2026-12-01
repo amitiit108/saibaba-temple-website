@@ -1,8 +1,7 @@
 "use client";
 import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { marathi } from "@/lib/i18n-mr";
-import { hindi } from "@/lib/i18n-hi";
+import { translateText } from "@/lib/translate";
 type Locale = "en" | "mr" | "hi";
 const LanguageContext = createContext({ locale: "en" as Locale, change: (_locale: Locale) => {}, t: (text: string) => text });
 export function useLanguage() { return useContext(LanguageContext); }
@@ -26,12 +25,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const url = new URL(location.href); url.searchParams.set("lang", value);
     history.replaceState(history.state, "", url);
   }
-  const t = (text: string) => {
-    if (locale === "en") return text;
-    const translated = (locale === "hi" ? hindi : marathi)[text.replace(/\s+/g, " ").trim()];
-    if (!translated) return text;
-    return (text.match(/^\s*/)?.[0] ?? "") + translated + (text.match(/\s*$/)?.[0] ?? "");
-  };
+  const t = (text: string) => translateText(text, locale);
   return <LanguageContext.Provider value={{ locale, change, t }}>{children}</LanguageContext.Provider>;
 }
 export function LanguageSwitch() {
@@ -40,13 +34,13 @@ export function LanguageSwitch() {
 }
 export function LocalizedContent({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
-  type LocalizableProps = { children?: ReactNode; alt?: string; title?: string; "aria-label"?: string };
+  type LocalizableProps = { children?: ReactNode; alt?: string; title?: string; placeholder?: string; "aria-label"?: string };
   function translate(nodes: ReactNode): ReactNode {
     return Children.map(nodes, node => {
       if (typeof node === "string") return t(node);
       if (!isValidElement<LocalizableProps>(node)) return node;
       const attributes: Partial<LocalizableProps> = {};
-      for (const attribute of ["alt", "title", "aria-label"] as const) {
+      for (const attribute of ["alt", "title", "placeholder", "aria-label"] as const) {
         const value = node.props[attribute];
         if (typeof value === "string" && value) attributes[attribute] = t(value);
       }

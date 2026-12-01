@@ -120,25 +120,7 @@ export default function AboutContent() { return (<main id="main-content">
       </section>
 
       
-      <section className="about-management" id="management">
-        <div className="section-head">
-          <div className="eyebrow">
-            <span className="sprite sprite-diamond" aria-hidden="true"></span>
-            <span className="sprite sprite-line flip" aria-hidden="true"></span>
-            <span className="eyebrow-text">Management</span>
-            <span className="sprite sprite-line" aria-hidden="true"></span>
-            <span className="sprite sprite-diamond" aria-hidden="true"></span>
-          </div>
-          <h2>Management (Shree Saibaba Sansthan Trust)</h2>
-          <p>Shree Sainath Hospital is managed by the Shree Saibaba Sansthan Trust, Shirdi.</p>
-        </div>
-        <div className="hospital-choice-grid">
-          <article className="contact-card"><h3>Shri Goraksh Gadilkar (I.A.S.)</h3><p>Chief Executive Officer</p></article>
-          <article className="contact-card"><h3>Dr. Pritam Wadgave</h3><p>Medical Director</p></article>
-          <article className="contact-card"><h3>Dr. Maithilee Y. Pitambare</h3><p>Medical Superintendent, Shree Sainath Hospital</p></article>
-        </div>
-        <p>Leadership details supplied by the hospital.</p>
-      </section>
+
 
       
       <section className="about-gallery">

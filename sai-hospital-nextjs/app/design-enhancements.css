@@ -208,3 +208,7 @@ html[lang='mr'] .hero-copy h1 { font-size: 42px; }
 .admission-steps h3 { font-size: 18px; line-height: 1.5; margin: 0; }
 @media (max-width: 760px) { .admission-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .customer-section { padding: 36px 16px; } .customer-table th, .customer-table td { padding: 12px; } }
 @media (max-width: 420px) { .admission-steps { grid-template-columns: 1fr; } }
+
+.trust-header { justify-content: space-between; }
+.trust-header .brand { flex: 1; min-width: 0; }
+.trust-header .brand span { white-space: normal; }

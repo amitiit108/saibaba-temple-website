@@ -1,4 +1,5 @@
-// Hindi UI copy; clinical descriptions retain English until reviewed translations are supplied.
+import { hindiContent } from "./i18n-hi-content";
+import { sharedTranslations } from "./i18n-shared";
 export const hindi: Record<string, string> = {
   "Shree Sainath Hospital": "श्री साईनाथ अस्पताल",
   "Shree Sainath Hospital home": "श्री साईनाथ अस्पताल का मुख्यपृष्ठ",
@@ -22,3 +23,4 @@ export const hindi: Record<string, string> = {
   "Contact us for appointment": "परामर्श के लिए संपर्क करें", "Learn about PMJAY": "पीएमजेएवाई के बारे में जानें",
   "Serving patients is serving God.": "रोगियों की सेवा ही ईश्वर की सेवा है।",
 };
+Object.assign(hindi, hindiContent, Object.fromEntries(sharedTranslations.map(([source, hi]) => [source, hi])));

@@ -1,5 +1,6 @@
 "use client";
 import { useState, type FormEvent } from "react";
+import { LocalizedContent } from "./Language";
 export default function DonationOptions({ enabled }: { enabled: boolean }) {
   const [showForm, setShowForm] = useState(false);
   const [pending, setPending] = useState(false);
@@ -17,7 +18,7 @@ export default function DonationOptions({ enabled }: { enabled: boolean }) {
     } catch { setMessage("Your enquiry could not be sent. Please try again later or contact the Trust through its official donation page. Your details remain in this form."); }
     finally { setPending(false); }
   }
-  return <section className="contact-section" aria-label="Donation options">
+  return <LocalizedContent><section className="contact-section" aria-label="Donation options">
     <div className="hospital-choice-grid">
       <article className="contact-card"><h2>Donation in kind</h2><p>Offer goods or materials to support the Trust. Submit your proposal for review before sending any items.</p><button className="btn btn-primary btn-lg" aria-expanded={showForm} aria-controls="in-kind-form" onClick={() => setShowForm(!showForm)}>Donate in kind</button></article>
       <article className="contact-card"><h2>Donate online</h2><p>Continue to the official SSST donation page for the available funds, payment options and instructions. No payment is collected here.</p><a className="btn btn-outline btn-lg" href="https://sai.org.in/en/content/donation">Continue to sai.org.in ↗</a></article>
@@ -35,5 +36,5 @@ export default function DonationOptions({ enabled }: { enabled: boolean }) {
       <button className="btn btn-primary btn-lg" type="submit" disabled={pending || !enabled}>{pending ? "Submitting…" : "Submit enquiry"}</button>
       <p role="status" aria-live="polite">{message}</p>
     </form>}
-  </section>;
+  </section></LocalizedContent>;
 }

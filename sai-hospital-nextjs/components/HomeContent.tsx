@@ -1,4 +1,5 @@
 import HospitalNews from "@/components/HospitalNews";
+import PMJAYDetails from "./PMJAYDetails";
 // Markup imported from the supplied design package.
 export default function HomeContent() { return (<main id="main-content">
       
@@ -39,12 +40,13 @@ export default function HomeContent() { return (<main id="main-content">
         <div className="pmjay-ribbon" aria-hidden="true"><img src="/assets/tricolor-ribbon.webp" alt="" /></div>
         <div className="pmjay-copy">
           <h2>Pradhan Mantri Jan Arogya Yojana (PMJAY) Now Available</h2>
-          <p>Eligible patients receive cashless, free medical treatment. <a href="/contact#patient-information">Learn more</a></p>
+          <p>Eligible patients receive cashless, free medical treatment. <a href="#pmjay-details">Learn more</a></p>
         </div>
         <div className="pmjay-badge"><img src="/assets/tricolor-ribbon.webp" alt="PM-JAY logo" /></div>
       </section>
 
       
+      <PMJAYDetails />
       <section className="stats" aria-label="Hospital statistics">
         <div className="stats-rangoli" aria-hidden="true"><img src="/assets/rangoli-strip.webp" alt="" /></div>
 

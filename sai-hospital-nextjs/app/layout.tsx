@@ -7,6 +7,7 @@ import FloatingActions from "@/components/FloatingActions";
 import { LanguageProvider, LocalizedContent } from "@/components/Language";
 import StatAnimation from "@/components/StatAnimation";
 import HospitalAssistant from "@/components/HospitalAssistant";
+import { HospitalProvider } from "@/components/HospitalContext";
 
 export const metadata: Metadata = {
   title: { default: "Shree Sainath Hospital, Shirdi", template: "%s | Shree Sainath Hospital" },
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body><LanguageProvider><LocalizedContent><a className="skip-link" href="#main-content">Skip to content</a></LocalizedContent><Header /><LocalizedContent>{children}<Footer /><FloatingActions /></LocalizedContent><HospitalAssistant /><StatAnimation /></LanguageProvider></body>
+      <body><LanguageProvider><HospitalProvider><LocalizedContent><a className="skip-link" href="#main-content">Skip to content</a></LocalizedContent><Header /><LocalizedContent>{children}<Footer /><FloatingActions /></LocalizedContent><HospitalAssistant /><StatAnimation /></HospitalProvider></LanguageProvider></body>
     </html>
   );
 }

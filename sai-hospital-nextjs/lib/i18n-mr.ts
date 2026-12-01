@@ -1,5 +1,4 @@
-// Missing translations deliberately fall back to the original English copy.
-// Medical copy and translations require hospital/native-speaker review before launch.
+import { sharedTranslations } from "./i18n-shared";
 export const marathi: Record<string, string> = {
   "Shree Sainath Hospital": "श्री साईनाथ रुग्णालय",
   "Home": "मुख्यपृष्ठ", "About us": "आमच्याविषयी", "Departments": "विभाग", "Others": "इतर",
@@ -168,6 +167,7 @@ export const marathi: Record<string, string> = {
   "Shree Sainath Hospital entrance in Shirdi": "शिर्डीतील श्री साईनाथ रुग्णालयाचे प्रवेशद्वार",
   "© 2026 Shri Saibaba Sansthan Trust — Shree Sainath Hospital, Shirdi. All rights reserved.": "© 2026 श्री साईबाबा संस्थान विश्वस्त व्यवस्था — श्री साईनाथ रुग्णालय, शिर्डी. सर्व हक्क राखीव.",
 };
+Object.assign(marathi, Object.fromEntries(sharedTranslations.map(([source, , mr]) => [source, mr])));
 
 for (const [english, translated] of Object.entries({ "General Medicine": "सामान्य औषधोपचार", Orthopaedics: "अस्थिरोग", Gynaecology: "स्त्रीरोग", "General Surgery": "सामान्य शस्त्रक्रिया", ENT: "कान-नाक-घसा", Dental: "दंतचिकित्सा", Ophthalmology: "नेत्ररोग", Ayurveda: "आयुर्वेद", Pathology: "विकृतिशास्त्र", Radiology: "प्रतिमा निदान" })) {
   marathi[`Senior Consultant, ${english}`] = `वरिष्ठ तज्ज्ञ, ${translated}`;
