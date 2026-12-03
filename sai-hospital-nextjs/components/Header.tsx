@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LuMenu, LuX } from "react-icons/lu";
+import { LuMenu, LuX, LuArrowLeft } from "react-icons/lu";
 import { LanguageSwitch, useLanguage } from "@/components/Language";
 import { useHospital } from "./HospitalContext";
 const menus = {
@@ -26,7 +26,7 @@ export default function Header() {
   useEffect(() => { document.body.classList.toggle("menu-open", mobile); return () => document.body.classList.remove("menu-open"); }, [mobile]);
   const close = () => { setOpen(null); setMobile(false); };
   if (pathname === "/") return <header className="site-header trust-header"><Link className="brand" href="/"><img src="/assets/trust-logo.webp" alt={t("Shree Saibaba Sansthan Trust")} width="40" height="40" /><span>{t("Shree Saibaba Sansthan Trust, Shirdi")}</span></Link><LanguageSwitch /></header>;
-  return <header ref={header} className="site-header" onKeyDown={event => { if (event.key === "Escape") { header.current?.querySelector<HTMLButtonElement>(mobile ? ".menu-toggle" : "[aria-expanded=true]")?.focus(); close(); } }}>
+  return <><header ref={header} className="site-header" onKeyDown={event => { if (event.key === "Escape") { header.current?.querySelector<HTMLButtonElement>(mobile ? ".menu-toggle" : "[aria-expanded=true]")?.focus(); close(); } }}>
     <Link className="brand" href={`/hospital?hospital=${hospital}`} onClick={close} aria-label={t(hospitalName)}><img src="/assets/trust-logo.webp" alt={t("Shree Saibaba Sansthan Trust")} width="40" height="40" /><span>{t(hospitalName)}</span></Link>
     <nav id="primary-navigation" className={mobile ? "main-nav mobile-open" : "main-nav"} aria-label={t("Primary navigation")}>
       {[{ href: `/hospital?hospital=${hospital}`, label: "Home" }, { href: "/about", label: "About us" }, { href: "/departments", label: "Departments" }].map(item => <Link key={item.href} className="nav-link" href={selectedHref(item.href)} aria-current={pathname === item.href.split("?")[0] || (item.href === "/departments" && pathname.startsWith("/departments/")) ? "page" : undefined} onClick={close}>{t(item.label)}</Link>)}
@@ -40,5 +40,5 @@ export default function Header() {
     <div className="header-actions"><Link className="btn btn-outline btn-sm" href={selectedHref("/tele-medicine")}><span className="btn-icon"><img src="/assets/phone-call.svg" alt="" width="24" height="24" /></span>{t("Tele-medicine")}</Link><Link className="btn btn-primary btn-sm" href={selectedHref("/donation")}><span className="btn-icon"><img src="/assets/coins.svg" alt="" width="18" height="18" /></span>{t("Donate")}</Link></div>
     <LanguageSwitch />
     <button className="menu-toggle" aria-label={t(mobile ? "Close navigation" : "Open navigation")} aria-expanded={mobile} aria-controls="primary-navigation" onClick={() => { setMobile(!mobile); setOpen(null); }}>{mobile ? <LuX /> : <LuMenu />}</button>
-  </header>;
+  </header><div className="hospital-return-bar"><Link href="/" className="hospital-return-button" onClick={close}><LuArrowLeft aria-hidden="true" />{t("Our Hospitals")}</Link></div></>;
 }

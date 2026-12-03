@@ -229,9 +229,9 @@ html[lang='mr'] .hero-copy h1 { font-size: 42px; }
   .main-nav.mobile-open { top: 100%; max-height: calc(100dvh - 144px); }
 }
 
-.baba-hero-photo { width: 128px; height: 192px; margin: 0 auto 24px; overflow: hidden; border-radius: 12px; border: 1px solid #dfc78f; position: relative; box-shadow: 0 4px 16px #82300d10; }
+.baba-hero-photo { width: 256px; height: 384px; margin: 0 auto 24px; overflow: hidden; border-radius: 12px; border: 1px solid #dfc78f; position: relative; box-shadow: 0 4px 16px #82300d10; }
 .baba-hero-photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-@media (max-width: 600px) { .desktop-call-number { display: none; } .baba-hero-photo { width: 96px; height: 144px; margin-bottom: 20px; } .mobile-action-dock .fab-maps { right: 16px; } }
+@media (max-width: 600px) { .desktop-call-number { display: none; } .baba-hero-photo { width: 160px; height: 240px; margin-bottom: 20px; } .mobile-action-dock .fab-maps { right: 16px; } }
 
 /* Shared purpose and management: quiet surfaces and clear reading hierarchy. */
 .trust-home .purpose-section { padding-bottom: 40px; }
@@ -260,3 +260,10 @@ html[lang='mr'] .hero-copy h1 { font-size: 42px; }
 .desktop-reception { display: inline-flex; align-items: center; gap: 8px; font: 500 17px/1.6 var(--font-body); color: var(--orange-900); }
 .mobile-reception-call { display: none !important; }
 @media (max-width: 600px) { .desktop-reception { display: none; } .mobile-reception-call { display: inline-flex !important; } }
+
+.trust-welcome { padding-top: 48px; }
+.hospital-return-bar { padding: 14px clamp(16px, 5vw, 72px); border-bottom: 1px solid #eee3d7; background: #fffdf9; }
+.hospital-return-button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid #dfc8ae; border-radius: 8px; color: var(--orange-900); font: 500 14px/1.5 var(--font-body); }
+.hospital-return-button svg { width: 18px; height: 18px; }
+.hospital-return-button:hover { background: #f7ede0; }
+.hospital-return-button:focus-visible { outline: 2px solid var(--orange-900); outline-offset: 3px; }
