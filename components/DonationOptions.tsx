@@ -32,6 +32,7 @@ export default function DonationOptions({ enabled }: { enabled: boolean }) {
       <label>Type of donation *<select name="type" required defaultValue=""><option value="" disabled>Select donation type</option>{["General Donation Fund", "Building Fund", "Medical Fund", "Education Fund", "Annadan Fund", "Abhishek Fund", "Naivedyam offering Fund", "Festival Fund", "Kothi (Dhup Deep) Fund", "Shree Sai Satyavrata Puja Fund (Satya Narayana)", "Prasadalaya Fund"].map(type => <option key={type} value={type}>{type}</option>)}</select></label>
       <label>Description *<textarea name="description" required maxLength={3000} rows={5} placeholder="Items, quantities, condition and any delivery details" /></label>
       <label className="donation-consent"><input type="checkbox" name="consent" value="yes" required /> I agree to share these details with SSST for this donation enquiry.</label>
+      {!enabled && <p>Online donation-in-kind enquiries are currently unavailable. Please contact the Trust through its official donation page.</p>}
       <button className="btn btn-primary btn-lg" type="submit" disabled={pending || !enabled}>{pending ? "Submitting…" : "Submit enquiry"}</button>
       <p role="status" aria-live="polite">{message}</p>
     </form>}

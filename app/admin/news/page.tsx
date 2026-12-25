@@ -8,6 +8,7 @@ import { newsStorageConfigured, readNews } from "@/lib/news-store";
 import { hospitals } from "@/lib/hospitals";
 import { logout } from "./actions";
 import { AnnouncementForm } from "./forms";
+import { MediaUploadField } from "./MediaUploadField";
 import { AccountPanel, TeamPanel } from "./team";
 import styles from "../workspace.module.css";
 import { AdminWorkspace } from "../workspace";
@@ -87,10 +88,64 @@ export default async function NewsAdminPage({ searchParams }: { searchParams: Pr
                 <label>{language} announcement<textarea name={`${locale}-body`} defaultValue={translation?.paragraphs.join("\n\n")} maxLength={20000} rows={5} lang={locale} /></label>
               </details>;
             })}
-            <label>Cover image (JPEG, PNG or WebP, up to 2 MB)
-              <input name="cover" type="file" accept="image/jpeg,image/png,image/webp" />
-            </label>
-            {item?.coverImage && <label><span><input name="remove-cover" type="checkbox" /> Remove the current cover image</span></label>}
+            <MediaUploadField
+              name="cover"
+              kind="cover"
+              label="Cover image"
+              buttonLabel="Choose cover image"
+              hint="JPEG, PNG or WebP, up to 2 MB"
+              accept="image/jpeg,image/png,image/webp"
+            />
+            {item?.coverImage && <label className={styles.mediaRemove}><span><input name="remove-cover" type="checkbox" /> Remove the current cover image</span></label>}
+            <h3>Event photos &amp; videos</h3>
+            <p>Upload additional event photos or videos to display on this announcement page.</p>
+            <MediaUploadField
+              name="eventPhotos"
+              kind="photo"
+              label="Event photos"
+              buttonLabel="Choose photos"
+              hint="JPEG, PNG or WebP, up to 5 MB each (max 10 per save)"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+            />
+            {item?.uploadedPhotos && item.uploadedPhotos.length > 0 && (
+              <div className={styles.mediaGrid}>
+                {item.uploadedPhotos.map((key, index) => (
+                  <div key={key} className={styles.mediaItem}>
+                    <img src={`/api/news/media/${key}`} alt={`Uploaded event photo ${index + 1}`} />
+                    <label className={styles.mediaRemove}>
+                      <input type="checkbox" name="remove-photo" value={key} /> Remove
+                    </label>
+                  </div>
+                ))}
+              </div>
+            )}
+            <MediaUploadField
+              name="eventVideos"
+              kind="video"
+              label="Event videos"
+              buttonLabel="Choose videos"
+              hint="MP4 or WebM, up to 50 MB each (max 5 per save)"
+              accept="video/mp4,video/webm"
+              multiple
+            />
+            {item?.uploadedVideos && item.uploadedVideos.length > 0 && (
+              <div className={styles.mediaGrid}>
+                {item.uploadedVideos.map((key, index) => (
+                  <div key={key} className={styles.mediaItem}>
+                    <video className={styles.mediaVideo} controls preload="metadata" playsInline aria-label={`Uploaded event video ${index + 1}`}>
+                      <source src={`/api/news/media/${key}`} type={key.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+                    </video>
+                    <label className={styles.mediaRemove}>
+                      <input type="checkbox" name="remove-video" value={key} /> Remove
+                    </label>
+                  </div>
+                ))}
+              </div>
+            )}
+            {item && (item.photos.length > 0 || item.video) && (
+              <small>This announcement also includes {item.photos.length} built-in archive photo{item.photos.length === 1 ? "" : "s"}{item.video ? " and 1 built-in video" : ""}.</small>
+            )}
             {canPublish(user.role) ? <label>Status<select name="status" defaultValue={item?.published ? "published" : "draft"}>
               <option value="draft">Draft</option>
               <option value="published">Published</option>

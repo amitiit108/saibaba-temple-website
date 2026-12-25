@@ -84,5 +84,6 @@ export const getPublishedNews = cache(async (): Promise<HospitalNewsItem[]> => {
     slug: item.slug, date: item.date, dateLabel: item.dateLabel, hospitalId: item.hospitalId,
     hospital: item.hospital, title: item.title, summary: item.summary, paragraphs: item.paragraphs,
     translations: item.translations, original: item.original, download: item.download, video: item.video, photos: item.photos, coverImage: item.coverImage,
+    uploadedPhotos: item.uploadedPhotos, uploadedVideos: item.uploadedVideos,
   }));
 });

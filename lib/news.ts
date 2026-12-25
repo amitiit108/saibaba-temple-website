@@ -19,6 +19,8 @@ export type HospitalNewsItem = {
   video?: string;
   photos: number[];
   coverImage?: string;
+  uploadedPhotos?: string[];
+  uploadedVideos?: string[];
 };
 
 export const hospitalNews: HospitalNewsItem[] = [
