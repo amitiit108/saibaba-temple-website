@@ -1,30 +1,27 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import "./globals.css";
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-  themeColor: "#0b7167"
-};
+import "./design-enhancements.css";
+import { LanguageProvider, LocalizedContent } from "@/components/Language";
+import { PublicHeader, PublicFooter } from "@/components/PublicSiteChrome";
+import { HospitalProvider } from "@/components/HospitalContext";
 
 export const metadata: Metadata = {
-  title: { default: "Shree Saibaba Sansthan Trust, Shirdi", template: "%s | Shree Sainath Hospital" },
-  description: "Choose a Shree Saibaba Sansthan Trust hospital in Shirdi and explore accessible healthcare services.",
-  applicationName: "Shree Sainath Hospital",
+  title: { default: "Shree Saibaba Sansthan Trust Hospitals, Shirdi", template: "%s | SSST Hospitals, Shirdi" },
+  description: "Explore Shri Saibaba Super Speciality Hospital and Shree Sainath Hospital, Shirdi.",
+  applicationName: "SSST Hospitals",
   keywords: ["Shree Sainath Hospital", "Shirdi hospital", "Shree Saibaba Hospital", "healthcare", "PMJAY"],
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    title: "Shree Sainath Hospital, Shirdi",
+    title: "Shree Saibaba Sansthan Trust Hospitals, Shirdi",
     description: "Accessible, compassionate healthcare from Shree Saibaba Sansthan Trust."
   }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body suppressHydrationWarning>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body><LanguageProvider><HospitalProvider><LocalizedContent><a className="skip-link" href="#main-content">Skip to content</a></LocalizedContent><PublicHeader /><LocalizedContent>{children}</LocalizedContent><PublicFooter /></HospitalProvider></LanguageProvider></body>
     </html>
   );
 }

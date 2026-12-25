@@ -1,45 +1,65 @@
-import Link from "next/link";
+"use client";
+import { usePathname } from "next/navigation";
+import { hospitals } from "@/lib/hospitals";
+import { useHospital } from "./HospitalContext";
+import { LocalizedContent } from "./Language";
+// Markup imported from the supplied design package.
+export default function Footer() { const hospital = useHospital(); const landing = usePathname() === "/"; const data = hospitals[hospital]; return (<LocalizedContent><footer className="site-footer" id="contact">
+      <div className="footer-rangoli" aria-hidden="true"><img src="/assets/rangoli-strip.webp" alt="" /></div>
 
-export default function Footer() {
-  return (
-    <footer id="contact" className="site-footer">
-      <div className="footer-inner shell">
-        <div className="footer-columns">
-          <section>
-            <h3><Link href="/hospital">Shree Sainath Hospital</Link></h3>
-            <a className="footer-address" href="https://www.google.com/maps/search/?api=1&query=Shree+Sainath+Hospital+Shirdi" target="_blank" rel="noreferrer">
-              <span>200 Rooms, Near Dwarawati Bhakti Niwas</span>
-              <span>Po. Shirdi, Tal. Rahata</span>
-              <span>Dist. Ahilyanagar, MS – 423109</span>
+      <div className="footer-inner">
+        <div className="footer-grid">
+          <div className="footer-col footer-brand">
+            <a className="footer-logo" href="/">
+              <img src="/assets/trust-logo.webp" alt="" width="48" height="48" />
+              <span>{landing ? "Shree Saibaba Sansthan Trust, Shirdi" : hospital === "saibaba" ? "Shri Saibaba Super Speciality Hospital" : "Shree Sainath Hospital"}</span>
             </a>
-          </section>
+            <address>
+              {landing ? "Shirdi" : data.address}<br />
+              Po. Shirdi, Tal. Rahata<br />
+              Dist. Ahilyanagar, MS – 423109
+            </address>
+          </div>
 
-          <section>
-            <h3>Contact</h3>
-            <p><a href="tel:+912423258555">Phone: 02423-258555</a></p>
-            <p><a href="mailto:sainath.hospital@sai.org.in">Email: sainath.hospital@sai.org.in</a></p>
-          </section>
+          <div className="footer-col">
+            <h2 className="footer-heading">Contact</h2>
+            <ul className="footer-list">{(landing ? [hospitals.saibaba, hospitals.sainath] : [data]).map(item => <li key={item.email}><div><span className="footer-label">{item.name}</span><a href={item.tel}>{item.phone}</a><a href={`mailto:${item.email}`}>{item.email}</a></div></li>)}</ul>
+          </div>
 
-          <section>
-            <h3>Quick Links</h3>
-            <p><Link href="/departments">Departments &amp; Services</Link></p>
-            <p><Link href="/about#patient-information">Patient Information</Link></p>
-            <p><Link href="/hospital#donation">Government Schemes</Link></p>
-            <p><Link href="/blood-centre">Blood Centre</Link></p>
-          </section>
+          <nav className="footer-col" aria-label="Quick links">
+            <h2 className="footer-heading">Quick Links</h2>
+            <ul className="footer-list">
+              <li><a href="/departments">Departments &amp; Services</a></li>
+              <li><a href="/patient-information">Patient Information</a></li>
+              <li><a href="/hospital#pmjay">Government Schemes</a></li>
+              <li><a href="/blood-centre">Blood Centre</a></li>
+            </ul>
+          </nav>
 
-          <section>
-            <h3>Resources</h3>
-            <p><Link href="/news-events">News &amp; Events</Link></p>
-            <p><Link href="/about">About the Hospital</Link></p>
-            <p><Link href="/contact">Contact Us</Link></p>
-            <p><Link href="/hospital#donation">Make a Donation</Link></p>
-          </section>
+          <nav className="footer-col" aria-label="Resources">
+            <h2 className="footer-heading">Resources</h2>
+            <ul className="footer-list">
+              {!landing && <li><a href={`/news?hospital=${hospital}`}>News &amp; Events</a></li>}
+              <li><a href="/about">About the Hospital</a></li>
+              <li><a href="/contact">Contact Us</a></li>
+              <li><a href="/donation">Make a Donation</a></li>
+            </ul>
+          </nav>
         </div>
 
-        <div className="footer-rule" />
-        <p className="copyright">© 2026 Shri Saibaba Sansthan Trust — Shree Sainath Hospital, Shirdi. All rights reserved.</p>
+        {!landing && <section className="footer-emergency" aria-labelledby="footer-emergency-title">
+          <h2 id="footer-emergency-title" className="footer-heading">Emergency Contacts</h2>
+          {hospital === "saibaba" && <a href="tel:+912423258666">Shri Saibaba Super Speciality Hospital: 02423 258666</a>}
+          {hospital === "sainath" && <a href="tel:+912423258555">Shri Sainath Hospital — emergency &amp; ambulance: 02423 258555</a>}
+        </section>}
+        <div className="footer-divider" aria-hidden="true">
+          <span className="footer-rule"></span>
+          <span className="sprite sprite-diamond"></span>
+          <span className="footer-rule"></span>
+        </div>
+
+        <p className="footer-copy">
+          © 2026 Shri Saibaba Sansthan Trust, Shirdi. All rights reserved.
+        </p>
       </div>
-    </footer>
-  );
-}
+    </footer></LocalizedContent>); }

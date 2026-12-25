@@ -1,271 +1,44 @@
 "use client";
-
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { FaWhatsapp } from "react-icons/fa6";
-import { LuChevronDown, LuMenu, LuPhone, LuUserRound, LuVideo, LuX } from "react-icons/lu";
-
-const navItems = [
-  { href: "/hospital", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/departments", label: "Departments" },
-  {
-    label: "Patient Info",
-    items: [
-      { href: "/about#patient-information", label: "Admission Process" },
-      { href: "/about#patient-information", label: "Patient Welfare Services" },
-      { href: "/hospital", label: "OPD & IPD Information" },
-      { href: "/facilities-infrastructure", label: "Facilities & Infrastructure" },
-      { href: "/medical-financial-assistance", label: "Medical Financial Assistance" }
-    ]
-  },
-  {
-    label: "Others",
-    items: [
-      { href: "/blood-centre", label: "Blood Centre" },
-      { href: "/news-events", label: "News & Events" },
-      { href: "/departments", label: "Facilities" },
-      { href: "/hospital#donation", label: "Schemes" }
-    ]
-  },
-  { href: "/contact", label: "Contact" }
-];
-
-export default function Header({ brandName = "Shree Sainath Hospital" }: { brandName?: string }) {
+import { useEffect, useRef, useState } from "react";
+import { LuMenu, LuX } from "react-icons/lu";
+import { LanguageSwitch, useLanguage } from "@/components/Language";
+import { useHospital } from "./HospitalContext";
+const menus = {
+  Others: [{ href: "/resources", label: "All resources" }, { href: "/news", label: "News & Events" }, { href: "/about#facilities", label: "Facilities" }, { href: "/blood-centre", label: "Blood Centre" }, { href: "/hospital#pmjay", label: "Government Schemes" }],
+  "Patient Info": [{ href: "/patient-information#registration", label: "Patient registration" }, { href: "/patient-information#appointments", label: "Appointments & Admission" }, { href: "/patient-information#admission", label: "OPD & IPD Information" }, { href: "/hospital#pmjay-details", label: "PMJAY & Patient Support" }, { href: "#footer-emergency-title", label: "Emergency Contacts" }],
+};
+export default function Header() {
+  const { t } = useLanguage();
   const pathname = usePathname();
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMobileSubmenu, setOpenMobileSubmenu] = useState<string | null>(null);
-
-  // Close drawer on path change
+  const hospital = useHospital();
+  const selectedHref = (href: string) => href.startsWith("/") && href !== "/" && !href.includes("hospital=") ? href.split("#")[0] + `?hospital=${hospital}` + (href.includes("#") ? "#" + href.split("#")[1] : "") : href;
+  const hospitalName = hospital === "saibaba" ? "Shri Saibaba Super Speciality Hospital" : "Shree Sainath Hospital";
+  const [open, setOpen] = useState<string | null>(null);
+  const [mobile, setMobile] = useState(false);
+  const header = useRef<HTMLElement>(null);
   useEffect(() => {
-    setMobileOpen(false);
-    setOpenMobileSubmenu(null);
-  }, [pathname]);
-
-  // Lock body scroll when mobile drawer is open
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen]);
-
-  const toggleMobileSubmenu = (label: string) => {
-    setOpenMobileSubmenu((prev) => (prev === label ? null : label));
-  };
-
-  return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Link className="brand" href="/" aria-label="Shree Sainath Hospital home" onClick={() => setMobileOpen(false)}>
-          <Image
-            className="brand-logo"
-            src="/images/shree-saibaba-trust-logo.png"
-            alt=""
-            width={492}
-            height={492}
-            priority
-          />
-          <span>{brandName}</span>
-        </Link>
-
-        {/* Desktop Navigation */}
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {navItems.map((item) => {
-            if (item.items) {
-              const menuOpen = openMenu === item.label;
-              return (
-                <div
-                  className={`nav-dropdown ${menuOpen ? "open" : ""}`}
-                  key={item.label}
-                  onMouseEnter={() => setOpenMenu(item.label)}
-                  onMouseLeave={() => setOpenMenu(null)}
-                  onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
-                  }}
-                >
-                  <button
-                    className="nav-link nav-dropdown-trigger"
-                    type="button"
-                    aria-expanded={menuOpen}
-                    aria-haspopup="menu"
-                    onClick={() => setOpenMenu(menuOpen ? null : item.label)}
-                  >
-                    <span>{item.label}</span>
-                    <LuChevronDown className="chevron" aria-hidden="true" />
-                  </button>
-                  <div className="nav-dropdown-menu" role="menu">
-                    {item.items.map((subItem) => (
-                      <Link key={subItem.label} href={subItem.href} role="menuitem" onClick={() => setOpenMenu(null)}>
-                        <span className="dropdown-label">{subItem.label}</span>
-                        <span className="dropdown-arrow" aria-hidden="true">→</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              );
-            }
-            const href = item.href ?? "/";
-            const active = href === "/hospital" ? pathname === "/hospital" : pathname.startsWith(href);
-            return (
-              <Link key={item.label} href={href} className={`nav-link ${active ? "active" : ""}`}>
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Quick Tools */}
-        <div className="header-tools" aria-label="Quick contact links">
-          <a className="tool-link whatsapp-tool" href="/contact#contact-options" aria-label="Contact us on WhatsApp">
-            <FaWhatsapp aria-hidden="true" />
-          </a>
-          <a className="tool-link profile-tool" href="/contact" aria-label="Patient account">
-            <LuUserRound aria-hidden="true" />
-          </a>
-          <a className="tool-link video-tool" href="/contact" aria-label="Video consultation">
-            <LuVideo aria-hidden="true" />
-          </a>
-        </div>
-
-        <Link className="donation-button header-donate-desktop" href="/hospital#donation">Donate Now</Link>
-
-        {/* Mobile Hamburger Toggle */}
-        <button
-          type="button"
-          className="mobile-menu-btn"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation-drawer"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          {mobileOpen ? <LuX aria-hidden="true" /> : <LuMenu aria-hidden="true" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer Overlay */}
-      {mobileOpen && (
-        <div
-          className="mobile-drawer-overlay"
-          aria-hidden="true"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
-
-      {/* Mobile Navigation Drawer */}
-      <aside
-        id="mobile-navigation-drawer"
-        className={`mobile-drawer ${mobileOpen ? "open" : ""}`}
-        aria-label="Mobile navigation drawer"
-        aria-hidden={!mobileOpen}
-      >
-        <div className="mobile-drawer-header">
-          <div className="mobile-brand-title">
-            <Image
-              src="/images/shree-saibaba-trust-logo.png"
-              alt=""
-              width={36}
-              height={36}
-              className="drawer-logo"
-            />
-            <span>{brandName}</span>
-          </div>
-          <button
-            type="button"
-            className="mobile-drawer-close"
-            onClick={() => setMobileOpen(false)}
-            aria-label="Close menu"
-          >
-            <LuX aria-hidden="true" />
-          </button>
-        </div>
-
-        <nav className="mobile-nav-links">
-          {navItems.map((item) => {
-            if (item.items) {
-              const isExpanded = openMobileSubmenu === item.label;
-              return (
-                <div key={item.label} className="mobile-nav-group">
-                  <button
-                    type="button"
-                    className={`mobile-nav-item mobile-group-toggle ${isExpanded ? "expanded" : ""}`}
-                    onClick={() => toggleMobileSubmenu(item.label)}
-                    aria-expanded={isExpanded}
-                  >
-                    <span>{item.label}</span>
-                    <LuChevronDown className="mobile-chevron" aria-hidden="true" />
-                  </button>
-                  {isExpanded && (
-                    <div className="mobile-submenu">
-                      {item.items.map((sub) => (
-                        <Link
-                          key={sub.label}
-                          href={sub.href}
-                          className="mobile-sub-link"
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          <span>{sub.label}</span>
-                          <span aria-hidden="true">→</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            }
-            const href = item.href ?? "/";
-            const active = href === "/hospital" ? pathname === "/hospital" : pathname.startsWith(href);
-            return (
-              <Link
-                key={item.label}
-                href={href}
-                className={`mobile-nav-item ${active ? "active" : ""}`}
-                onClick={() => setMobileOpen(false)}
-              >
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="mobile-drawer-actions">
-          <Link
-            className="mobile-donate-btn"
-            href="/hospital#donation"
-            onClick={() => setMobileOpen(false)}
-          >
-            Donate Now
-          </Link>
-
-          <div className="mobile-quick-contacts">
-            <a
-              className="mobile-quick-btn whatsapp"
-              href="https://wa.me/912423258555"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-            >
-              <FaWhatsapp aria-hidden="true" />
-              <span>WhatsApp</span>
-            </a>
-            <a
-              className="mobile-quick-btn emergency"
-              href="tel:+912423258555"
-              onClick={() => setMobileOpen(false)}
-            >
-              <LuPhone aria-hidden="true" />
-              <span>Call Hospital</span>
-            </a>
-          </div>
-        </div>
-      </aside>
-    </header>
-  );
+    const close = (event: PointerEvent) => { if (!header.current?.contains(event.target as Node)) { setOpen(null); setMobile(false); } };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, []);
+  useEffect(() => { document.body.classList.toggle("menu-open", mobile); return () => document.body.classList.remove("menu-open"); }, [mobile]);
+  const close = () => { setOpen(null); setMobile(false); };
+  if (pathname === "/") return <header className="site-header trust-header"><Link className="brand" href="/"><img src="/assets/trust-logo.webp" alt={t("Shree Saibaba Sansthan Trust")} width="40" height="40" /><span>{t("Shree Saibaba Sansthan Trust, Shirdi")}</span></Link><LanguageSwitch /></header>;
+  return <header ref={header} className="site-header" onKeyDown={event => { if (event.key === "Escape") { header.current?.querySelector<HTMLButtonElement>(mobile ? ".menu-toggle" : "[aria-expanded=true]")?.focus(); close(); } }}>
+    <Link className="brand" href="/" onClick={close} aria-label={t(hospitalName)}><img src="/assets/trust-logo.webp" alt={t("Shree Saibaba Sansthan Trust")} width="40" height="40" /><span>{t(hospitalName)}</span></Link>
+    <nav id="primary-navigation" className={mobile ? "main-nav mobile-open" : "main-nav"} aria-label={t("Primary navigation")}>
+      {[{ href: `/hospital?hospital=${hospital}`, label: "Home" }, { href: "/about", label: "About us" }, { href: "/departments", label: "Departments" }].map(item => <Link key={item.href} className="nav-link" href={selectedHref(item.href)} aria-current={pathname === item.href.split("?")[0] || (item.href === "/departments" && pathname.startsWith("/departments/")) ? "page" : undefined} onClick={close}>{t(item.label)}</Link>)}
+      {Object.entries(menus).map(([label, items]) => <div className="nav-menu" key={label}>
+        <button className="nav-link nav-dropdown" type="button" aria-expanded={open === label} aria-controls={open === label ? `menu-${label.replaceAll(" ", "-")}` : undefined} onClick={() => setOpen(current => current === label ? null : label)}>{t(label)}<span className="caret"><img src="/assets/caret-down.svg" alt="" width="24" height="24" /></span></button>
+        {open === label && <ul className="nav-menu-panel" id={`menu-${label.replaceAll(" ", "-")}`}>{items.map(item => <li key={item.label}><Link href={selectedHref(item.href)} onClick={close}>{t(item.label)}</Link></li>)}</ul>}
+      </div>)}
+      <Link className="nav-link" href={selectedHref("/contact")} aria-current={pathname === "/contact" ? "page" : undefined} onClick={close}>{t("Contact")}</Link>
+      <div className="mobile-actions"><Link className="btn btn-outline btn-sm" href={selectedHref("/tele-medicine")} onClick={close}>{t("Tele-medicine enquiry")}</Link><Link className="btn btn-primary btn-sm" href={selectedHref("/donation")} onClick={close}>{t("Donate")}</Link></div>
+    </nav>
+    <div className="header-actions"><Link className="btn btn-outline btn-sm" href={selectedHref("/tele-medicine")}><span className="btn-icon"><img src="/assets/phone-call.svg" alt="" width="24" height="24" /></span>{t("Tele-medicine")}</Link><Link className="btn btn-primary btn-sm" href={selectedHref("/donation")}><span className="btn-icon"><img src="/assets/coins.svg" alt="" width="18" height="18" /></span>{t("Donate")}</Link></div>
+    <LanguageSwitch />
+    <button className="menu-toggle" aria-label={t(mobile ? "Close navigation" : "Open navigation")} aria-expanded={mobile} aria-controls="primary-navigation" onClick={() => { setMobile(!mobile); setOpen(null); }}>{mobile ? <LuX /> : <LuMenu />}</button>
+  </header>;
 }

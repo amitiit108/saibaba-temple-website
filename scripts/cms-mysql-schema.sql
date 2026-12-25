@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS ssst_cms_news (
+    id TINYINT UNSIGNED NOT NULL PRIMARY KEY,
+    revision CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    content JSON NOT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+CREATE TABLE IF NOT EXISTS ssst_cms_users (
+    id VARCHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    name VARCHAR(100) NOT NULL,
+    role VARCHAR(12) NOT NULL,
+    password_hash VARCHAR(200) NOT NULL,
+    active TINYINT NOT NULL DEFAULT 1,
+    version INT UNSIGNED NOT NULL DEFAULT 1,
+    failures INT UNSIGNED NOT NULL DEFAULT 0,
+    locked_until BIGINT NOT NULL DEFAULT 0
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+CREATE TABLE IF NOT EXISTS ssst_cms_sessions (
+    token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    user_id VARCHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    user_version INT UNSIGNED NOT NULL,
+    expires BIGINT NOT NULL,
+    INDEX (expires),
+    FOREIGN KEY (user_id) REFERENCES ssst_cms_users(id) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
